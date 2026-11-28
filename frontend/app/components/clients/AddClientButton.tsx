@@ -6,11 +6,10 @@ import { useRouter } from 'next/navigation';
 
 export default function AddClientButton() {
     const dialogRef = useRef<HTMLDialogElement>(null);
-
     const router = useRouter();
 
     async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault()
+        event.preventDefault();
         const formData = new FormData(event.currentTarget);
         const companyName = formData.get("company-name");
         const contactName = formData.get("contact-name");
