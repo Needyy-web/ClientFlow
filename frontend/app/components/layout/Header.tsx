@@ -1,6 +1,11 @@
-import type { HeaderProps } from '@/types/user';
+import type { User } from '@/types/user';
+
+type HeaderProps = {
+    user: User;
+}
 
 export default function Header({ user }: HeaderProps) {
+
     return (
         <header className="px-4 justify-between flex h-16 shrink-0 border-b border-slate-300 bg-white items-center">
             <h2>Рабочее пространство</h2>

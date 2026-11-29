@@ -3,8 +3,13 @@
 import {useRef} from 'react';
 import type {FormEvent} from 'react';
 import { useRouter } from 'next/navigation';
+import type {User} from '@/types/user';
 
-export default function AddOrderButton() {
+type OrderProps = {
+    users: User[];
+}
+
+export default function AddOrderButton({ users }: OrderProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const router = useRouter();
 
@@ -70,7 +75,7 @@ export default function AddOrderButton() {
                         <label htmlFor="description"
                                className="text-sm font-medium text-slate-700"
                         >Описание</label>
-                        <input id="description" type="text" name="description"
+                        <textarea id="description" name="description"
                                className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
                         />
                     </div>
@@ -78,24 +83,40 @@ export default function AddOrderButton() {
                         <label htmlFor="status"
                                className="text-sm font-medium text-slate-700"
                         >Статус</label>
-                        <input id="status" type="email" name="status"
+                        <select id="status" name="status"
                                className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
-                        />
+                        >
+                            <option value="New">Новый</option>
+                            <option value="In Progress">В разработке</option>
+                            <option value="Completed">Готов</option>
+                            <option value="Cancelled">Закрыт</option>
+                        </select>
                     </div>
                     <div className="flex flex-col gap-1">
                         <label htmlFor="assignee-id"
                                className="text-sm font-medium text-slate-700"
                         >Имя исполнителя</label>
-                        <input id="assignee-id" type="tel" name="assignee-id"
-                               className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
-                        />
+                        <select id="assignee_id" name="assignee_id">
+                            <option value="">Не назначен</option>
+                            {users.map((user) => (
+                                <option key={user.id} value={user.id}>{user.name}</option>
+                            ))}
+                        </select>
                     </div>
                     <div className="flex flex-col gap-1">
                         <label htmlFor="client-company-name"
                                className="text-sm font-medium text-slate-700"
                         >Название компании-клиента</label>
-                        <textarea id="client-company-name" name="client-company-name"
+                        <select id="client-company-name" name="client-company-name"
                                   className="border border-slate-300 rounded-lg px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors field-sizing-content py-2 resize-none min-h-24 max-h-48"
+                        />
+                    </div>
+                    <div className="flex flex-col gap-1">
+                        <label htmlFor="deadline"
+                               className="text-sm font-medium text-slate-700"
+                        >Дедлайн</label>
+                        <input id="deadline" type="date" name="deadline"
+                                className="border border-slate-300 rounded-lg px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors field-sizing-content py-2 resize-none min-h-24 max-h-48"
                         />
                     </div>
                     <div className="flex  justify-end items-center gap-3 border-t border-slate-200 pt-4">
