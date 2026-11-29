@@ -38,7 +38,7 @@ export default async function ClientsPage() {
                 <table className="w-full">
                     <thead className="bg-slate-100">
                     <tr className="font-bold">
-                        <th className="border-b border-slate-200 p-4 text-left">Имя</th>
+                        <th className="border-b border-slate-200 p-4 text-sm text-left">Имя</th>
                         <th className="border-b border-slate-100 p-4 text-sm text-left">Контактное лицо</th>
                         <th className="border-b border-slate-100 p-4 text-sm text-left">Email</th>
                         <th className="border-b border-slate-100 p-4 text-sm text-left">Телефон</th>

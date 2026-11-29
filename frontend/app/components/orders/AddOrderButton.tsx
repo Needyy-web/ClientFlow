@@ -2,14 +2,17 @@
 
 import {useRef} from 'react';
 import type {FormEvent} from 'react';
-import { useRouter } from 'next/navigation';
+import {useRouter} from 'next/navigation';
 import type {User} from '@/types/user';
+import type {ClientCompany} from '@/types/client';
+import {statusConfig} from '@/app/config/order-status';
 
 type OrderProps = {
-    users: User[];
-}
+    users: User[],
+    clients: ClientCompany[],
+};
 
-export default function AddOrderButton({ users }: OrderProps) {
+export default function AddOrderButton({users, clients}: OrderProps) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const router = useRouter();
 
@@ -18,18 +21,19 @@ export default function AddOrderButton({ users }: OrderProps) {
         const formData = new FormData(event.currentTarget);
         const title = formData.get('title');
         const description = formData.get('description');
-        const dueDate = formData.get('due-date');
+        const deadline = formData.get('deadline');
         const status = formData.get('status');
-        const assigneeName = formData.get('assignee-name');
-        const clientCompanyName = formData.get('client-company_name');
+        const assigneeId = formData.get('assignee_id');
+        const clientCompanyId = formData.get('client_company_id');
+
 
         const ordersData = {
             title: title,
-            description: description,
-            due_date: dueDate,
+            description: description ? description : null,
+            due_date: deadline ? deadline : null,
             status: status,
-            assignee_name: assigneeName,
-            client_company_name: clientCompanyName,
+            assignee_id: assigneeId ? Number(assigneeId) : null,
+            client_company_id: Number(clientCompanyId),
         };
 
         const response = await fetch('http://localhost:8000/orders', {
@@ -53,7 +57,8 @@ export default function AddOrderButton({ users }: OrderProps) {
             <button
                 onClick={() => {
                     dialogRef.current?.setAttribute('closedby', 'any')
-                    dialogRef.current?.showModal()}}
+                    dialogRef.current?.showModal()
+                }}
                 className="cursor-pointer inline-flex items-center justify-center bg-indigo-600 h-10 px-4 rounded-lg transition-colors duration-150 hover:bg-indigo-900 text-white"
             >+ Добавить заказ
             </button>
@@ -76,7 +81,7 @@ export default function AddOrderButton({ users }: OrderProps) {
                                className="text-sm font-medium text-slate-700"
                         >Описание</label>
                         <textarea id="description" name="description"
-                               className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
+                                  className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
                         />
                     </div>
                     <div className="flex flex-col gap-1">
@@ -84,16 +89,17 @@ export default function AddOrderButton({ users }: OrderProps) {
                                className="text-sm font-medium text-slate-700"
                         >Статус</label>
                         <select id="status" name="status"
-                               className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
+                                className="border border-slate-300 rounded-lg h-10 px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors"
                         >
-                            <option value="New">Новый</option>
-                            <option value="In Progress">В разработке</option>
-                            <option value="Completed">Готов</option>
-                            <option value="Cancelled">Закрыт</option>
+                            {Object.entries(statusConfig).map(([key, value]) => (
+                                <option key={key} value={key}>
+                                    {value.label}
+                                </option>
+                            ))}
                         </select>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <label htmlFor="assignee-id"
+                        <label htmlFor="assignee_id"
                                className="text-sm font-medium text-slate-700"
                         >Имя исполнителя</label>
                         <select id="assignee_id" name="assignee_id">
@@ -104,19 +110,24 @@ export default function AddOrderButton({ users }: OrderProps) {
                         </select>
                     </div>
                     <div className="flex flex-col gap-1">
-                        <label htmlFor="client-company-name"
+                        <label htmlFor="client_company_id"
                                className="text-sm font-medium text-slate-700"
                         >Название компании-клиента</label>
-                        <select id="client-company-name" name="client-company-name"
-                                  className="border border-slate-300 rounded-lg px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors field-sizing-content py-2 resize-none min-h-24 max-h-48"
-                        />
+                        <select id="client_company_id" name="client_company_id" required
+                                className="border border-slate-300 rounded-lg px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors field-sizing-content py-2 resize-none min-h-24 max-h-48"
+                        >
+                            <option value=""></option>
+                            {clients.map((client) => (
+                                <option key={client.id} value={client.id}>{client.name}</option>
+                            ))}
+                        </select>
                     </div>
                     <div className="flex flex-col gap-1">
                         <label htmlFor="deadline"
                                className="text-sm font-medium text-slate-700"
                         >Дедлайн</label>
                         <input id="deadline" type="date" name="deadline"
-                                className="border border-slate-300 rounded-lg px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors field-sizing-content py-2 resize-none min-h-24 max-h-48"
+                               className="border border-slate-300 rounded-lg px-3 text-sm outline-none focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 transition-colors field-sizing-content py-2 resize-none min-h-24 max-h-48"
                         />
                     </div>
                     <div className="flex  justify-end items-center gap-3 border-t border-slate-200 pt-4">
