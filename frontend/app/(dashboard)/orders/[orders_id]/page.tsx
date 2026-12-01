@@ -77,7 +77,7 @@ export default async function OrdersById({params}: {
                     </dl>
                     <dl>
                         <dt className="font-medium text-sm text-slate-500">Дата выполнения</dt>
-                        <dd className="font-semibold text-sm">{data.due_date ?? 'Не назначена'}</dd>
+                        <dd className="font-semibold text-sm">{new Date(data.due_date).toLocaleDateString('ru-RU') ?? 'Не назначена'}</dd>
                     </dl>
                 </aside>
             </div>
