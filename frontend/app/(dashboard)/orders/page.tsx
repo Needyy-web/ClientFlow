@@ -5,6 +5,7 @@ import type {ClientCompany} from '@/types/client';
 import {redirect} from 'next/navigation';
 import AddOrderButton from '@/app/components/orders/AddOrderButton';
 import {statusConfig} from '@/app/config/order-status';
+import Link from 'next/link';
 
 export default async function OrdersPage() {
     const cookieStore = await cookies();
@@ -85,7 +86,16 @@ export default async function OrdersPage() {
                     {orders.length > 0 ?
                         orders.map((order) => (
                             <tr key={order.id} className="duration-150 hover:bg-slate-100 transition-colors">
-                                <td className="border-b border-slate-200 p-4">{order.title}</td>
+                                <td
+                                    className="border-b border-slate-200 p-4"
+                                >
+                                    <Link
+                                        className="inline-flex px-2 py-1 rounded-md font-medium hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                                        href={`/orders/${order.id}`}
+                                    >
+                                        {order.title}
+                                    </Link>
+                                </td>
                                 <td className="border-b border-slate-200 p-4">
                                     <span
                                         className={`inline-flex rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${statusConfig[order.status].className}`}>
