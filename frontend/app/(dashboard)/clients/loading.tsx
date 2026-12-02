@@ -1,5 +1,11 @@
 export default function Loading() {
-    return (
-        <h1>Загрузка страницы...</h1>
-    )
+  return (
+    <div className="p-8 w-full max-w-[1100px] mx-auto">
+      <div className="mb-6 space-y-2">
+        <div className="h-8 w-40 animate-pulse rounded bg-slate-200" />
+        <div className="h-4 w-64 animate-pulse rounded bg-slate-200" />
+      </div>
+      <div className="h-64 animate-pulse rounded-xl border border-slate-200 bg-white" />
+    </div>
+  );
 }
