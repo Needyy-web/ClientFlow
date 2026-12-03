@@ -14,6 +14,11 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
+import FormError from "@/app/components/ui/FormError";
+import { useApiAction } from "@/app/hooks/use-api-action";
+import { ROUTES } from "@/lib/constants";
+import { logout } from "@/lib/mutations/auth";
+
 export default function Sidebar() {
   interface NavItem {
     label: string;
@@ -22,26 +27,23 @@ export default function Sidebar() {
   }
 
   const navlinks: NavItem[] = [
-    { label: "Главная", href: "/dashboard", icon: House },
-    { label: "Клиенты", href: "/clients", icon: User },
-    { label: "Заказы", href: "/orders", icon: BookText },
-    { label: "Архив", href: "/archive", icon: Archive },
-    { label: "Исполнители", href: "/employees", icon: Users },
-    { label: "Настройки", href: "/settings", icon: Settings },
+    { label: "Главная", href: ROUTES.dashboard, icon: House },
+    { label: "Клиенты", href: ROUTES.clients, icon: User },
+    { label: "Заказы", href: ROUTES.orders, icon: BookText },
+    { label: "Архив", href: ROUTES.archive, icon: Archive },
+    { label: "Исполнители", href: ROUTES.employees, icon: Users },
+    { label: "Настройки", href: ROUTES.settings, icon: Settings },
   ];
 
   const pathname = usePathname();
   const router = useRouter();
+  const { execute, isPending, error } = useApiAction();
 
   async function handleLogout() {
-    const response = await fetch("http://localhost:8000/auth/logout", {
-      method: "POST",
-      credentials: "include",
+    await execute(() => logout(), {
+      refresh: false,
+      onSuccess: () => router.replace(ROUTES.login),
     });
-    if (!response.ok) {
-      throw new Error(`Failed to logout: ${response.status}`);
-    }
-    router.replace("/login");
   }
 
   return (
@@ -70,13 +72,15 @@ export default function Sidebar() {
           );
         })}
       </nav>
+      <FormError message={error} />
       <button
-        className="mt-auto flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 text-slate-700 transition-colors duration-150 hover:bg-slate-100 active:bg-slate-200"
+        className="mt-auto flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 text-slate-700 transition-colors duration-150 hover:bg-slate-100 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
         type="button"
         onClick={handleLogout}
+        disabled={isPending}
       >
         <LogOut size={18} strokeWidth={1.8} />
-        Выход
+        {isPending ? "Выход..." : "Выход"}
       </button>
     </aside>
   );

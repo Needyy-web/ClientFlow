@@ -1,11 +1,18 @@
-import type { Order } from "@/types/order";
+import type { OrderStatus } from "@/types/order";
 
 export type StatusConfig = {
   label: string;
   className: string;
 };
 
-export const statusConfig: Record<Order["status"], StatusConfig> = {
+export const orderLabels = {
+  unassigned: "Не назначен",
+  noDueDate: "Не указано",
+  emptyActive: "Заказов пока нет",
+  emptyArchived: "Архивных заказов нет",
+} as const;
+
+export const statusConfig: Record<OrderStatus, StatusConfig> = {
   New: {
     label: "Новый",
     className: "bg-blue-100 text-blue-700",

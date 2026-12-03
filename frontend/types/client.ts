@@ -7,3 +7,11 @@ export type ClientCompany = {
   phone: string | null;
   notes: string | null;
 };
+
+export type ClientCompanyCreateInput = {
+  name: string;
+  contact_name: string | null;
+  email: string | null;
+  phone: string | null;
+  notes: string | null;
+};

@@ -1,9 +1,6 @@
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-
 import Header from "@/app/components/layout/Header";
 import Sidebar from "@/app/components/layout/Sidebar";
-import type { User } from "@/types/user";
+import { getCurrentUser } from "@/lib/data/auth";
 
 export const instant = false;
 
@@ -12,25 +9,7 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("session_token")?.value;
-  if (!token) {
-    redirect("/login");
-  }
-
-  const response = await fetch(`${process.env.API_BASE_URL}/auth/me`, {
-    method: "GET",
-    headers: {
-      Cookie: `session_token=${token}`,
-    },
-    cache: "no-store",
-  });
-  if (response.status === 401) {
-    redirect("/login");
-  } else if (!response.ok) {
-    throw new Error(`Internal server error: ${response.status}`);
-  }
-  const user: User = await response.json();
+  const user = await getCurrentUser();
 
   return (
     <div className="min-h-screen flex bg-slate-100">
