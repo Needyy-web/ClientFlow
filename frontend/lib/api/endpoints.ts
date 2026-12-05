@@ -10,6 +10,7 @@ export const API_ROUTES = {
     passwordResetConfirm: "/auth/password-reset/confirm",
     emailChangeConfirm: "/auth/email-change/confirm",
   },
+  dashboard: "/dashboard",
   userAvatar: "/users/me/avatar",
   userPreferences: "/users/me/preferences",
   settings: "/settings",

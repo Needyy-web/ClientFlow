@@ -1,10 +1,196 @@
-import PagePlaceholder from "@/app/components/layout/PagePlaceholder";
+import Link from "next/link";
+import {
+  Archive,
+  ArrowRight,
+  BookText,
+  Building2,
+  Plus,
+  User,
+  Users,
+} from "lucide-react";
 
-export default function DashboardPage() {
+import PageContainer from "@/app/components/layout/PageContainer";
+import PageHeader from "@/app/components/layout/PageHeader";
+import { statusConfig } from "@/app/config/order-status";
+import { buttonPrimaryClass, buttonSecondaryClass } from "@/app/config/ui";
+import { ROUTES } from "@/lib/constants";
+import { getCurrentUser } from "@/lib/data/auth";
+import { getDashboardSummary } from "@/lib/data/dashboard";
+import { formatDate, formatDueDate } from "@/lib/format";
+import type { User as UserModel } from "@/types/user";
+
+export const instant = false;
+
+function Onboarding({ user }: { user: UserModel }) {
   return (
-    <PagePlaceholder
-      title="Главная"
-      description="Обзор рабочего пространства организации"
-    />
+    <PageContainer>
+      <PageHeader
+        title={`Здравствуйте, ${user.name}`}
+        description="С чего начнём?"
+      />
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-indigo-50" />
+        <div className="relative max-w-2xl">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <Building2 size={24} />
+          </span>
+          <h2 className="mt-5 text-2xl font-semibold text-slate-900">
+            Организация ещё не создана
+          </h2>
+          <p className="mt-3 text-sm leading-6 text-slate-500">
+            Создайте организацию, чтобы добавлять клиентов, заказы и
+            сотрудников. Если вас пригласили, откройте ссылку из письма — аккаунт
+            присоединится к команде автоматически.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href={ROUTES.organizationNew}
+              className={buttonPrimaryClass}
+            >
+              <Plus size={18} />
+              Создать организацию
+            </Link>
+            <Link
+              href={ROUTES.settingsProfile}
+              className={buttonSecondaryClass}
+            >
+              Настройки профиля
+            </Link>
+          </div>
+        </div>
+      </div>
+    </PageContainer>
+  );
+}
+
+export default async function DashboardPage() {
+  const user = await getCurrentUser();
+
+  if (user.organization_id === null) {
+    return <Onboarding user={user} />;
+  }
+
+  const summary = await getDashboardSummary();
+  const { counts, recent_orders: recentOrders, organization } = summary;
+
+  const cards = [
+    {
+      label: "Клиенты",
+      value: counts.clients,
+      href: ROUTES.clients,
+      icon: User,
+    },
+    {
+      label: "Активные заказы",
+      value: counts.active_orders,
+      href: ROUTES.orders,
+      icon: BookText,
+    },
+    {
+      label: "В архиве",
+      value: counts.archived_orders,
+      href: ROUTES.archive,
+      icon: Archive,
+    },
+    {
+      label: "Сотрудники",
+      value: counts.employees,
+      href: ROUTES.employees,
+      icon: Users,
+    },
+  ];
+
+  return (
+    <PageContainer>
+      <PageHeader
+        title={organization.name}
+        description="Обзор рабочего пространства организации"
+        actions={
+          <Link href={ROUTES.orders} className={buttonPrimaryClass}>
+            <Plus size={18} />
+            Новый заказ
+          </Link>
+        }
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map((card) => (
+          <Link
+            key={card.label}
+            href={card.href}
+            className="group rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors hover:border-indigo-200"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-sm text-slate-500">{card.label}</span>
+              <span className="flex size-9 items-center justify-center rounded-lg bg-slate-100 text-slate-500 transition-colors group-hover:bg-indigo-50 group-hover:text-indigo-600">
+                <card.icon size={18} />
+              </span>
+            </div>
+            <p className="mt-4 text-3xl font-semibold text-slate-900">
+              {card.value}
+            </p>
+          </Link>
+        ))}
+      </div>
+
+      <div className="mt-6 rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+          <h2 className="text-base font-semibold text-slate-900">
+            Последние заказы
+          </h2>
+          <Link
+            href={ROUTES.orders}
+            className="inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700"
+          >
+            Все заказы
+            <ArrowRight size={16} />
+          </Link>
+        </div>
+
+        {recentOrders.length === 0 ? (
+          <p className="px-5 py-10 text-center text-sm text-slate-500">
+            Заказов пока нет
+          </p>
+        ) : (
+          <div className="divide-y divide-slate-100">
+            {recentOrders.map((order) => {
+              const status = statusConfig[order.status];
+              return (
+                <Link
+                  key={order.id}
+                  href={`${ROUTES.orders}/${order.id}`}
+                  className="flex flex-col gap-3 px-5 py-4 transition-colors hover:bg-slate-50 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="truncate font-medium text-slate-900">
+                      {order.title}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {order.client_company_name}
+                      {order.assignee_name
+                        ? ` · ${order.assignee_name}`
+                        : ""}
+                      {order.due_date
+                        ? ` · до ${formatDueDate(order.due_date)}`
+                        : ""}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs font-medium ${status.className}`}
+                    >
+                      {status.label}
+                    </span>
+                    <span className="text-xs text-slate-400">
+                      {formatDate(order.created_at)}
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </PageContainer>
   );
 }
