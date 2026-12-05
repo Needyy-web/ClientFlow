@@ -12,6 +12,37 @@ type ServerRequestOptions = {
   notFoundOn404?: boolean;
 };
 
+/**
+ * Same as serverRequest, but returns null instead of redirecting when there
+ * is no valid session. Used by public pages that adapt to an authenticated
+ * visitor.
+ */
+export async function serverRequestOptional<T>(path: string): Promise<T | null> {
+  const cookieStore = await cookies();
+  const sessionToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
+
+  if (!sessionToken) {
+    return null;
+  }
+
+  const response = await fetch(`${SERVER_API_BASE_URL}${path}`, {
+    cache: "no-store",
+    headers: {
+      Cookie: `${SESSION_COOKIE_NAME}=${sessionToken}`,
+    },
+  });
+
+  if (response.status === 401) {
+    return null;
+  }
+
+  if (!response.ok) {
+    throw new ApiError(response.status, await readApiError(response));
+  }
+
+  return (await response.json()) as T;
+}
+
 export async function serverRequest<T>(
   path: string,
   {

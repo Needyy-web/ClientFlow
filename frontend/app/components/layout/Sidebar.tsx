@@ -6,7 +6,6 @@ import {
   Archive,
   BookText,
   House,
-  LayoutDashboard,
   LogOut,
   Settings,
   User,
@@ -15,45 +14,81 @@ import {
 import type { LucideIcon } from "lucide-react";
 
 import FormError from "@/app/components/ui/FormError";
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import { ROUTES } from "@/lib/constants";
 import { logout } from "@/lib/mutations/auth";
+import type { User as UserModel } from "@/types/user";
 
-export default function Sidebar() {
-  interface NavItem {
-    label: string;
-    href: string;
-    icon: LucideIcon;
-  }
+type SidebarProps = {
+  user: UserModel;
+};
 
-  const navlinks: NavItem[] = [
-    { label: "Главная", href: ROUTES.dashboard, icon: House },
-    { label: "Клиенты", href: ROUTES.clients, icon: User },
-    { label: "Заказы", href: ROUTES.orders, icon: BookText },
-    { label: "Архив", href: ROUTES.archive, icon: Archive },
-    { label: "Сотрудники", href: ROUTES.employees, icon: Users },
-    { label: "Настройки", href: ROUTES.settings, icon: Settings },
-  ];
-
+export default function Sidebar({ user }: SidebarProps) {
+  const { t } = useI18n();
   const pathname = usePathname();
   const router = useRouter();
   const { execute, isPending, error } = useApiAction();
 
+  interface NavItem {
+    label: string;
+    href: string;
+    icon: LucideIcon;
+    requiresOrganization?: boolean;
+  }
+
+  const navlinks: NavItem[] = [
+    {
+      label: t("nav.dashboard"),
+      href: ROUTES.dashboard,
+      icon: House,
+    },
+    {
+      label: t("nav.clients"),
+      href: ROUTES.clients,
+      icon: User,
+      requiresOrganization: true,
+    },
+    {
+      label: t("nav.orders"),
+      href: ROUTES.orders,
+      icon: BookText,
+      requiresOrganization: true,
+    },
+    {
+      label: t("nav.archive"),
+      href: ROUTES.archive,
+      icon: Archive,
+      requiresOrganization: true,
+    },
+    {
+      label: t("nav.employees"),
+      href: ROUTES.employees,
+      icon: Users,
+      requiresOrganization: true,
+    },
+    {
+      label: t("nav.settings"),
+      href: ROUTES.settings,
+      icon: Settings,
+    },
+  ];
+
+  const visibleLinks = navlinks.filter(
+    (link) => !link.requiresOrganization || user.organization_id !== null,
+  );
+
   async function handleLogout() {
     await execute(() => logout(), {
       refresh: false,
-      onSuccess: () => router.replace(ROUTES.login),
+      onSuccess: () => router.replace(ROUTES.home),
     });
   }
 
   return (
-    <aside className="m-4 flex w-64 shrink-0 flex-col rounded-xl bg-white p-4 shadow-sm">
-      <div className="mb-4 flex items-center gap-2">
-        <LayoutDashboard size={24} strokeWidth={1.8} />
-        <h1 className="text-xl font-semibold text-slate-900">ClientFlow</h1>
-      </div>
+    <aside className="sticky top-4 flex h-[calc(100vh-2rem)] w-64 shrink-0 flex-col overflow-y-auto rounded-xl bg-white p-4 shadow-sm">
       <nav className="flex flex-col gap-1">
-        {navlinks.map((link) => {
+        {visibleLinks.map((link) => {
           const isActive =
             pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
@@ -80,7 +115,7 @@ export default function Sidebar() {
         disabled={isPending}
       >
         <LogOut size={18} strokeWidth={1.8} />
-        {isPending ? "Выход..." : "Выход"}
+        {isPending ? t("common.loading") : t("nav.logout")}
       </button>
     </aside>
   );

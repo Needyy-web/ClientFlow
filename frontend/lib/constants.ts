@@ -1,6 +1,7 @@
 export const SESSION_COOKIE_NAME = "session_token";
 
 export const ROUTES = {
+  home: "/",
   login: "/login",
   dashboard: "/dashboard",
   clients: "/clients",
