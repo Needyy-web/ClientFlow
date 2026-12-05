@@ -10,7 +10,7 @@ type ClientCompanyCreated = Pick<
 
 export function createClientCompany(
   payload: ClientCompanyCreateInput,
-): Promise<ClientCompanyCreated> {
+): Promise<ClientCompanyCreated | undefined> {
   return clientRequest<ClientCompanyCreated>(API_ROUTES.clientCompanies, {
     method: "POST",
     body: payload,

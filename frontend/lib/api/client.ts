@@ -12,7 +12,7 @@ type ClientRequestOptions = {
 export async function clientRequest<T>(
   path: string,
   { method = "GET", body }: ClientRequestOptions = {},
-): Promise<T> {
+): Promise<T | undefined> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     cache: "no-store",
@@ -27,7 +27,7 @@ export async function clientRequest<T>(
   }
 
   if (response.status === 204) {
-    return undefined as T;
+    return undefined;
   }
 
   return (await response.json()) as T;

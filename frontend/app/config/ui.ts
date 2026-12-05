@@ -4,6 +4,9 @@ export const buttonPrimaryClass =
 export const buttonSecondaryClass =
   "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 text-slate-700 transition-colors duration-150 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60";
 
+export const buttonDangerClass =
+  "inline-flex h-10 cursor-pointer items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 text-red-700 transition-colors duration-150 hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60";
+
 export const inputClass =
   "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100";
 

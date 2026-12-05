@@ -9,7 +9,7 @@ type OrderMutationResponse = {
 
 export function createOrder(
   payload: OrderCreateInput,
-): Promise<OrderMutationResponse> {
+): Promise<OrderMutationResponse | undefined> {
   return clientRequest<OrderMutationResponse>(API_ROUTES.orders, {
     method: "POST",
     body: payload,
@@ -19,7 +19,7 @@ export function createOrder(
 export function updateOrder(
   orderId: number,
   payload: OrderUpdateInput,
-): Promise<OrderMutationResponse> {
+): Promise<OrderMutationResponse | undefined> {
   return clientRequest<OrderMutationResponse>(API_ROUTES.order(orderId), {
     method: "PATCH",
     body: payload,
@@ -29,6 +29,6 @@ export function updateOrder(
 export function setOrderArchived(
   orderId: number,
   isArchived: boolean,
-): Promise<OrderMutationResponse> {
+): Promise<OrderMutationResponse | undefined> {
   return updateOrder(orderId, { is_archived: isArchived });
 }

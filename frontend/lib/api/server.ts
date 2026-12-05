@@ -3,11 +3,8 @@ import { notFound, redirect } from "next/navigation";
 
 import { ROUTES, SESSION_COOKIE_NAME } from "@/lib/constants";
 
+import { SERVER_API_BASE_URL } from "./config";
 import { ApiError, readApiError } from "./errors";
-
-const API_BASE_URL = (
-  process.env.API_BASE_URL ?? "http://localhost:8000"
-).replace(/\/$/, "");
 
 type ServerRequestOptions = {
   method?: "GET" | "POST" | "PATCH" | "DELETE";
@@ -30,7 +27,7 @@ export async function serverRequest<T>(
     redirect(ROUTES.login);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(`${SERVER_API_BASE_URL}${path}`, {
     method,
     cache: "no-store",
     headers: {

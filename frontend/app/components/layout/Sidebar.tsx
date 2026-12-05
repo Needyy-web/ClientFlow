@@ -31,7 +31,7 @@ export default function Sidebar() {
     { label: "Клиенты", href: ROUTES.clients, icon: User },
     { label: "Заказы", href: ROUTES.orders, icon: BookText },
     { label: "Архив", href: ROUTES.archive, icon: Archive },
-    { label: "Исполнители", href: ROUTES.employees, icon: Users },
+    { label: "Сотрудники", href: ROUTES.employees, icon: Users },
     { label: "Настройки", href: ROUTES.settings, icon: Settings },
   ];
 
