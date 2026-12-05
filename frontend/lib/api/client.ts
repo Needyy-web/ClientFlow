@@ -9,6 +9,25 @@ type ClientRequestOptions = {
   body?: unknown;
 };
 
+export async function clientUpload<T>(
+  path: string,
+  formData: FormData,
+  method: "POST" | "PUT" = "PUT",
+): Promise<T> {
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method,
+    cache: "no-store",
+    credentials: "include",
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw new ApiError(response.status, await readApiError(response));
+  }
+
+  return (await response.json()) as T;
+}
+
 export async function clientRequest<T>(
   path: string,
   { method = "GET", body }: ClientRequestOptions = {},

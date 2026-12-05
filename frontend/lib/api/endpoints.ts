@@ -11,6 +11,7 @@ export const API_ROUTES = {
     emailChangeConfirm: "/auth/email-change/confirm",
   },
   dashboard: "/dashboard",
+  userMe: "/users/me",
   userAvatar: "/users/me/avatar",
   userPreferences: "/users/me/preferences",
   settings: "/settings",
