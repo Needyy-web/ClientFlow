@@ -1,83 +1,152 @@
 "use client";
 
+import { useState } from "react";
 import type { FormEvent } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import FormError from "@/app/components/ui/FormError";
+import { useI18n } from "@/app/components/i18n/I18nProvider";
+import {
+  buttonPrimaryClass,
+  buttonSecondaryClass,
+  formLabelClass,
+  inputClass,
+} from "@/app/config/ui";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import { ROUTES } from "@/lib/constants";
 import { formString } from "@/lib/forms";
-import { login } from "@/lib/mutations/auth";
+import { login, resendVerification } from "@/lib/mutations/auth";
 
-export default function Login() {
+export default function LoginPage() {
+  const { t } = useI18n();
   const router = useRouter();
-  const { execute, isPending, error } = useApiAction();
+  const { execute, isPending, error, errorStatus } = useApiAction();
+  const resend = useApiAction();
+  const [email, setEmail] = useState("");
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
-    const email = formString(formData, "email");
-    const password = formString(formData, "password");
+    const credentials = {
+      email: formString(formData, "email").trim(),
+      password: formString(formData, "password"),
+    };
+    setEmail(credentials.email);
+    setResendMessage(null);
 
-    await execute(() => login({ email, password }), {
+    await execute(() => login(credentials), {
       refresh: false,
-      onSuccess: () => router.push(ROUTES.clients),
+      onSuccess: () => {
+        router.push(ROUTES.dashboard);
+        router.refresh();
+      },
+    });
+  }
+
+  async function handleResend() {
+    setResendMessage(null);
+    await resend.execute(() => resendVerification(email), {
+      refresh: false,
+      onSuccess: () => setResendMessage(t("auth.resendSuccess")),
     });
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
       <form
         onSubmit={handleSubmit}
-        className="bg-white w-full max-w-md rounded-xl p-8 shadow-xl"
+        className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl"
       >
         <div className="mb-6 text-center">
           <h1 className="text-2xl font-semibold text-slate-900">
-            Вход в аккаунт
+            {t("auth.loginTitle")}
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            Войдите в рабочее пространство ClientFlow
+            {t("auth.loginSubtitle")}
           </p>
         </div>
-        <div className="flex flex-col gap-1.5 mb-4">
-          <label
-            htmlFor="email"
-            className="text-sm font-medium text-slate-700"
-          >
-            Логин
+
+        <div className="mb-4 flex flex-col gap-1.5">
+          <label htmlFor="email" className={formLabelClass}>
+            {t("auth.email")}
           </label>
           <input
             id="email"
             name="email"
             type="email"
             required
-            className="w-full h-11 border border-slate-300 rounded-lg bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+            autoComplete="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className={inputClass}
           />
         </div>
-        <div className="flex flex-col gap-1.5 mb-6">
-          <label
-            htmlFor="password"
-            className="text-sm font-medium text-slate-700"
-          >
-            Пароль
+
+        <div className="mb-2 flex flex-col gap-1.5">
+          <label htmlFor="password" className={formLabelClass}>
+            {t("auth.password")}
           </label>
           <input
             id="password"
             name="password"
             type="password"
             required
-            className="w-full h-11 border border-slate-300 rounded-lg bg-white px-3 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
+            autoComplete="current-password"
+            className={inputClass}
           />
         </div>
-        <FormError message={error} />
+
+        <div className="mb-6 text-right">
+          <Link
+            href={ROUTES.forgotPassword}
+            className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+          >
+            {t("auth.forgotPassword")}
+          </Link>
+        </div>
+
+        {errorStatus === 403 ? (
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+            <p className="text-sm text-amber-800">
+              {t("auth.emailNotVerified")}
+            </p>
+            <button
+              type="button"
+              onClick={handleResend}
+              disabled={resend.isPending || !email}
+              className={`${buttonSecondaryClass} mt-3 w-full`}
+            >
+              {resend.isPending ? t("common.loading") : t("auth.resend")}
+            </button>
+            {resendMessage ? (
+              <p className="mt-2 text-xs text-emerald-700">{resendMessage}</p>
+            ) : null}
+            <FormError message={resend.error} />
+          </div>
+        ) : (
+          <FormError message={error} />
+        )}
+
         <button
-          className="mt-4 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-lg bg-indigo-600 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className={`${buttonPrimaryClass} mt-4 w-full`}
           type="submit"
           disabled={isPending}
         >
-          {isPending ? "Вход..." : "Войти"}
+          {isPending ? t("common.loading") : t("auth.loginButton")}
         </button>
+
+        <p className="mt-6 text-center text-sm text-slate-500">
+          {t("auth.noAccount")}{" "}
+          <Link
+            href={ROUTES.register}
+            className="font-medium text-indigo-600 hover:text-indigo-700"
+          >
+            {t("auth.goRegister")}
+          </Link>
+        </p>
       </form>
     </div>
   );

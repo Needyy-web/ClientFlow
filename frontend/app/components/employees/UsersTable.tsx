@@ -40,6 +40,7 @@ export default function UsersTable({
           <tbody>
             {users.length > 0 ? (
               users.map((user) => {
+                const role = user.role ?? "Employee";
                 const canDelete =
                   user.id !== currentUserId &&
                   (currentUserRole === "Owner"
@@ -65,17 +66,18 @@ export default function UsersTable({
                     </td>
                     <td className={tableCellClass}>{user.email}</td>
                     <td className={tableCellClass}>
-                      {currentUserRole === "Owner" && user.role !== "Owner" ? (
+                      {currentUserRole === "Owner" &&
+                      (role === "Admin" || role === "Employee") ? (
                         <UserRoleSelect
                           key={`${user.id}-${user.role}`}
                           userId={user.id}
-                          initialRole={user.role}
+                          initialRole={role}
                         />
                       ) : (
                         <span
-                          className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${userRoleConfig[user.role].className}`}
+                          className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${userRoleConfig[role].className}`}
                         >
-                          {userRoleConfig[user.role].label}
+                          {userRoleConfig[role].label}
                         </span>
                       )}
                     </td>

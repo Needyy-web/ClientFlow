@@ -1,7 +1,7 @@
 import type { User } from "@/types/user";
 
 export const userRoleConfig: Record<
-  User["role"],
+  NonNullable<User["role"]>,
   { label: string; className: string }
 > = {
   Owner: {

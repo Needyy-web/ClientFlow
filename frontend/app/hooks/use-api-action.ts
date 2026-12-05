@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { getErrorMessage } from "@/lib/api/errors";
+import { ApiError, getErrorMessage } from "@/lib/api/errors";
 
 type ExecuteOptions<T> = {
   refresh?: boolean;
@@ -14,6 +14,7 @@ export function useApiAction() {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorStatus, setErrorStatus] = useState<number | null>(null);
 
   async function execute<T>(
     action: () => Promise<T>,
@@ -25,6 +26,7 @@ export function useApiAction() {
 
     setIsPending(true);
     setError(null);
+    setErrorStatus(null);
 
     try {
       const result = await action();
@@ -35,6 +37,7 @@ export function useApiAction() {
       return result;
     } catch (cause) {
       setError(getErrorMessage(cause));
+      setErrorStatus(cause instanceof ApiError ? cause.status : null);
       return undefined;
     } finally {
       setIsPending(false);
@@ -43,7 +46,8 @@ export function useApiAction() {
 
   function clearError() {
     setError(null);
+    setErrorStatus(null);
   }
 
-  return { execute, isPending, error, clearError };
+  return { execute, isPending, error, errorStatus, clearError };
 }
