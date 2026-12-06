@@ -1,10 +1,11 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent } from "react";
 import { Trash2, Upload } from "lucide-react";
 
 import Avatar from "@/app/components/ui/Avatar";
+import AvatarCropDialog from "@/app/components/settings/AvatarCropDialog";
 import FormError from "@/app/components/ui/FormError";
 import { useI18n } from "@/app/components/i18n/I18nProvider";
 import {
@@ -23,6 +24,10 @@ type AvatarCardProps = {
   avatarUpdatedAt: string | null;
 };
 
+type CropSource = {
+  url: string;
+};
+
 export default function AvatarCard({
   name,
   hasAvatar,
@@ -33,8 +38,22 @@ export default function AvatarCard({
   const { execute, isPending, error } = useApiAction();
   const [localError, setLocalError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [cropSource, setCropSource] = useState<CropSource | null>(null);
 
-  async function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
+  useEffect(() => {
+    return () => {
+      if (cropSource) {
+        URL.revokeObjectURL(cropSource.url);
+      }
+    };
+  }, [cropSource]);
+
+  function closeCrop() {
+    setCropSource(null);
+    setLocalError(null);
+  }
+
+  function handleFileChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
 
@@ -55,8 +74,15 @@ export default function AvatarCard({
       return;
     }
 
+    setCropSource({ url: URL.createObjectURL(file) });
+  }
+
+  async function handleCropConfirm(file: File) {
     await execute(() => uploadAvatar(file), {
-      onSuccess: () => setMessage(t("settings.avatarUpdated")),
+      onSuccess: () => {
+        closeCrop();
+        setMessage(t("settings.avatarUpdated"));
+      },
     });
   }
 
@@ -118,11 +144,24 @@ export default function AvatarCard({
 
         <FormError message={localError ?? error} />
         {message ? (
-          <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400" role="status">
+          <p
+            className="mt-2 text-sm text-emerald-700 dark:text-emerald-400"
+            role="status"
+          >
             {message}
           </p>
         ) : null}
       </div>
+
+      {cropSource ? (
+        <AvatarCropDialog
+          imageUrl={cropSource.url}
+          isPending={isPending}
+          error={error}
+          onCancel={closeCrop}
+          onConfirm={handleCropConfirm}
+        />
+      ) : null}
     </div>
   );
 }
