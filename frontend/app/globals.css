@@ -5,7 +5,11 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  color-scheme: only light;
+  color-scheme: light;
+}
+
+.theme-dark {
+  color-scheme: dark;
 }
 
 @theme inline {

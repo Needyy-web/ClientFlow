@@ -4,6 +4,7 @@ import PageContainer from "@/app/components/layout/PageContainer";
 import PageHeader from "@/app/components/layout/PageHeader";
 import AvatarCard from "@/app/components/settings/AvatarCard";
 import ProfileNameForm from "@/app/components/settings/ProfileNameForm";
+import ThemeToggle from "@/app/components/settings/ThemeToggle";
 import { buttonPrimaryClass } from "@/app/config/ui";
 import { ROUTES } from "@/lib/constants";
 import { getCurrentUser } from "@/lib/data/auth";
@@ -35,12 +36,12 @@ export default async function SettingsPage() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               {t("settings.profile")}
             </h2>
 
-            <div className="mt-5 border-t border-slate-100 pt-5">
+            <div className="mt-5 border-t border-slate-100 dark:border-slate-800 pt-5">
               <AvatarCard
                 name={user.name}
                 hasAvatar={user.has_avatar}
@@ -48,45 +49,54 @@ export default async function SettingsPage() {
               />
             </div>
 
-            <div className="mt-5 border-t border-slate-100 pt-5">
+            <div className="mt-5 border-t border-slate-100 dark:border-slate-800 pt-5">
               <ProfileNameForm name={user.name} />
             </div>
           </section>
 
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
+              {t("settings.appearance")}
+            </h2>
+            <div className="mt-5 border-t border-slate-100 dark:border-slate-800 pt-5">
+              <ThemeToggle />
+            </div>
+          </section>
+
           {organization ? (
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t("organization.settingsTitle")}
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 {t("organization.settingsDescription")}
               </p>
 
-              <dl className="mt-5 space-y-3 border-t border-slate-100 pt-5 text-sm">
+              <dl className="mt-5 space-y-3 border-t border-slate-100 dark:border-slate-800 pt-5 text-sm">
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">
+                  <dt className="text-slate-500 dark:text-slate-400">
                     {t("organization.name")}
                   </dt>
-                  <dd className="truncate font-medium text-slate-900">
+                  <dd className="truncate font-medium text-slate-900 dark:text-slate-100">
                     {organization.name}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">
+                  <dt className="text-slate-500 dark:text-slate-400">
                     {t("organization.createdAt")}
                   </dt>
-                  <dd className="font-medium text-slate-900">
+                  <dd className="font-medium text-slate-900 dark:text-slate-100">
                     {formatDate(organization.created_at)}
                   </dd>
                 </div>
               </dl>
             </section>
           ) : (
-            <section className="rounded-xl border border-dashed border-slate-300 bg-white p-6">
-              <h2 className="text-base font-semibold text-slate-900">
+            <section className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t("settings.noOrganization")}
               </h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
+              <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500 dark:text-slate-400">
                 {t("settings.noOrganizationText")}
               </p>
               <Link
@@ -100,43 +110,43 @@ export default async function SettingsPage() {
         </div>
 
         <aside className="space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               {t("settings.accountSummary")}
             </h2>
 
             <dl className="mt-4 space-y-3 text-sm">
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-slate-400">
                   {t("settings.email")}
                 </dt>
-                <dd className="mt-0.5 break-all font-medium text-slate-900">
+                <dd className="mt-0.5 break-all font-medium text-slate-900 dark:text-slate-100">
                   {user.email}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-slate-400">
                   {t("settings.role")}
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-900">
+                <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
                   {roleLabel}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-slate-400">
                   {t("settings.organizationName")}
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-900">
+                <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
                   {user.organization_id === null
                     ? t("settings.noOrganization")
                     : organization?.name}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-slate-500">
+                <dt className="text-xs text-slate-500 dark:text-slate-400">
                   {t("settings.registeredAt")}
                 </dt>
-                <dd className="mt-0.5 font-medium text-slate-900">
+                <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
                   {formatDate(user.created_at)}
                 </dd>
               </div>
@@ -144,54 +154,54 @@ export default async function SettingsPage() {
           </section>
 
           {counts ? (
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-base font-semibold text-slate-900">
+            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t("settings.counts")}
               </h2>
 
               <dl className="mt-4 space-y-3 text-sm">
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">
+                  <dt className="text-slate-500 dark:text-slate-400">
                     {t("settings.clientsCount")}
                   </dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="font-semibold text-slate-900 dark:text-slate-100">
                     {counts.clients}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">
+                  <dt className="text-slate-500 dark:text-slate-400">
                     {t("settings.ordersCount")}
                   </dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="font-semibold text-slate-900 dark:text-slate-100">
                     {counts.orders}
                   </dd>
                 </div>
                 <div className="flex items-center justify-between gap-4">
-                  <dt className="text-slate-500">
+                  <dt className="text-slate-500 dark:text-slate-400">
                     {t("settings.employeesCount")}
                   </dt>
-                  <dd className="font-semibold text-slate-900">
+                  <dd className="font-semibold text-slate-900 dark:text-slate-100">
                     {counts.employees}
                   </dd>
                 </div>
               </dl>
 
-              <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 pt-4 text-sm">
+              <div className="mt-5 flex flex-col gap-2 border-t border-slate-100 dark:border-slate-800 pt-4 text-sm">
                 <Link
                   href={ROUTES.clients}
-                  className="font-medium text-indigo-600 hover:text-indigo-700"
+                  className="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
                 >
                   {t("nav.clients")}
                 </Link>
                 <Link
                   href={ROUTES.orders}
-                  className="font-medium text-indigo-600 hover:text-indigo-700"
+                  className="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
                 >
                   {t("nav.orders")}
                 </Link>
                 <Link
                   href={ROUTES.employees}
-                  className="font-medium text-indigo-600 hover:text-indigo-700"
+                  className="font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
                 >
                   {t("nav.employees")}
                 </Link>
