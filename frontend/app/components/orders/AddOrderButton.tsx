@@ -27,9 +27,14 @@ import type { User } from "@/types/user";
 type OrderProps = {
   users: User[];
   clients: ClientCompany[];
+  label?: string;
 };
 
-export default function AddOrderButton({ users, clients }: OrderProps) {
+export default function AddOrderButton({
+  users,
+  clients,
+  label = "+ Добавить заказ",
+}: OrderProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { execute, isPending, error, clearError } = useApiAction();
 
@@ -62,7 +67,7 @@ export default function AddOrderButton({ users, clients }: OrderProps) {
         className={buttonPrimaryClass}
         type="button"
       >
-        + Добавить заказ
+        {label}
       </button>
       <dialog ref={dialogRef} className={dialogClass}>
         <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">

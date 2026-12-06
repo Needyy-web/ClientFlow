@@ -9,6 +9,7 @@ import {
   Users,
 } from "lucide-react";
 
+import AddOrderButton from "@/app/components/orders/AddOrderButton";
 import PageContainer from "@/app/components/layout/PageContainer";
 import PageHeader from "@/app/components/layout/PageHeader";
 import { statusConfig } from "@/app/config/order-status";
@@ -16,6 +17,7 @@ import { buttonPrimaryClass, buttonSecondaryClass } from "@/app/config/ui";
 import { ROUTES } from "@/lib/constants";
 import { getCurrentUser } from "@/lib/data/auth";
 import { getDashboardSummary } from "@/lib/data/dashboard";
+import { getOrderFormData } from "@/lib/data/orders";
 import { formatDate, formatDueDate } from "@/lib/format";
 import type { User as UserModel } from "@/types/user";
 
@@ -70,7 +72,10 @@ export default async function DashboardPage() {
     return <Onboarding user={user} />;
   }
 
-  const summary = await getDashboardSummary();
+  const [summary, { users, clients }] = await Promise.all([
+    getDashboardSummary(),
+    getOrderFormData(),
+  ]);
   const { counts, recent_orders: recentOrders, organization } = summary;
 
   const cards = [
@@ -106,10 +111,11 @@ export default async function DashboardPage() {
         title={organization.name}
         description="Обзор рабочего пространства организации"
         actions={
-          <Link href={ROUTES.orders} className={buttonPrimaryClass}>
-            <Plus size={18} />
-            Новый заказ
-          </Link>
+          <AddOrderButton
+            users={users}
+            clients={clients}
+            label="Новый заказ"
+          />
         }
       />
 
