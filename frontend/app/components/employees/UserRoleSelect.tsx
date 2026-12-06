@@ -49,7 +49,7 @@ export default function UserRoleSelect({
         onChange={handleChange}
         disabled={isPending}
         aria-label="Роль сотрудника"
-        className="h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm text-slate-900 outline-none transition-colors focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
+        className="h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 text-sm text-slate-900 dark:text-slate-100 outline-none transition-colors focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {roleOptions.map((option) => (
           <option key={option} value={option}>

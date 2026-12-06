@@ -29,7 +29,7 @@ export default async function ClientsPage() {
       <div className={tableWrapperClass}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px]">
-            <thead className="bg-slate-100">
+            <thead className="bg-slate-100 dark:bg-slate-800">
               <tr>
                 {tableHeaders.map((header) => (
                   <th key={header} className={tableHeaderCellClass}>
@@ -43,7 +43,7 @@ export default async function ClientsPage() {
                 clients.map((client) => (
                   <tr
                     key={client.id}
-                    className="transition-colors duration-150 hover:bg-slate-50"
+                    className="transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                   >
                     <td className={tableCellClass}>{client.name}</td>
                     <td className={tableCellClass}>
@@ -58,7 +58,7 @@ export default async function ClientsPage() {
                 <tr>
                   <td
                     colSpan={tableHeaders.length}
-                    className="p-8 text-center text-sm text-slate-500"
+                    className="p-8 text-center text-sm text-slate-500 dark:text-slate-400"
                   >
                     Клиентов пока нет
                   </td>

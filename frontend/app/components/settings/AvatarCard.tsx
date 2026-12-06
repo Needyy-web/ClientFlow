@@ -80,7 +80,7 @@ export default function AvatarCard({
 
       <div className="min-w-0">
         <p className={formLabelClass}>{t("settings.avatar")}</p>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
           {t("settings.avatarHint")}
         </p>
 
@@ -118,7 +118,7 @@ export default function AvatarCard({
 
         <FormError message={localError ?? error} />
         {message ? (
-          <p className="mt-2 text-sm text-emerald-700" role="status">
+          <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400" role="status">
             {message}
           </p>
         ) : null}

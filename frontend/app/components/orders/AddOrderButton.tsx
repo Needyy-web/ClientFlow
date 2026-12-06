@@ -65,11 +65,11 @@ export default function AddOrderButton({ users, clients }: OrderProps) {
         + Добавить заказ
       </button>
       <dialog ref={dialogRef} className={dialogClass}>
-        <div className="mb-5 border-b border-slate-200 pb-4">
-          <h2 className="text-xl font-semibold text-slate-900">
+        <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
             Добавить заказ
           </h2>
-          <p className="mt-1 text-sm text-slate-500">Введите данные заказа</p>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Введите данные заказа</p>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
@@ -149,7 +149,7 @@ export default function AddOrderButton({ users, clients }: OrderProps) {
             />
           </div>
           <FormError message={error} />
-          <div className="flex justify-end items-center gap-3 border-t border-slate-200 pt-4">
+          <div className="flex justify-end items-center gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}

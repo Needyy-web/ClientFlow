@@ -25,10 +25,10 @@ export default function InvitationsPanel({
   return (
     <section className="mt-8">
       <div className="mb-3">
-        <h2 className="text-lg font-semibold text-slate-900">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
           Активные приглашения
         </h2>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           Ссылка действует 7 дней и срабатывает один раз. Приглашённый получает
           роль «Сотрудник».
         </p>
@@ -37,7 +37,7 @@ export default function InvitationsPanel({
         <div className={tableWrapperClass}>
           <div className="overflow-x-auto">
             <table className="w-full min-w-[760px]">
-              <thead className="bg-slate-100">
+              <thead className="bg-slate-100 dark:bg-slate-800">
                 <tr>
                   {tableHeaders.map((header) => (
                     <th key={header} className={tableHeaderCellClass}>
@@ -50,7 +50,7 @@ export default function InvitationsPanel({
                 {invitations.map((invitation) => (
                   <tr
                     key={invitation.id}
-                    className="transition-colors duration-150 hover:bg-slate-50"
+                    className="transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                   >
                     <td className={tableCellClass}>{invitation.email}</td>
                     <td className={tableCellClass}>
@@ -63,8 +63,8 @@ export default function InvitationsPanel({
                       <span
                         className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${
                           invitation.is_expired
-                            ? "bg-red-50 text-red-700"
-                            : "bg-emerald-50 text-emerald-700"
+                            ? "bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-400"
+                            : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                         }`}
                       >
                         {invitation.is_expired ? "Истекло" : "Активно"}
@@ -80,8 +80,8 @@ export default function InvitationsPanel({
           </div>
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center shadow-sm">
-          <p className="text-sm text-slate-500">
+        <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center shadow-sm">
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Активных приглашений нет
           </p>
         </div>

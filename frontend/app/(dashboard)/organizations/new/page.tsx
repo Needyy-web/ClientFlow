@@ -37,17 +37,17 @@ export default function NewOrganizationPage() {
   return (
     <div className="mx-auto w-full max-w-2xl p-8">
       <div className="mb-6">
-        <h1 className="text-3xl font-semibold text-slate-900">
+        <h1 className="text-3xl font-semibold text-slate-900 dark:text-slate-100">
           {t("organization.newTitle")}
         </h1>
-        <p className="mt-1 text-sm text-slate-500">
+        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
           {t("organization.newDescription")}
         </p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+        className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm"
       >
         <label htmlFor="name" className={formLabelClass}>
           {t("organization.name")}

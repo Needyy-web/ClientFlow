@@ -46,7 +46,7 @@ export default function AccountMenu({ user }: AccountMenuProps) {
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1 text-left outline-none transition-colors hover:bg-slate-100 focus-visible:ring-2 focus-visible:ring-indigo-100"
+        className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1 text-left outline-none transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 focus-visible:ring-2 focus-visible:ring-indigo-100"
         aria-haspopup="dialog"
       >
         <Avatar
@@ -56,15 +56,15 @@ export default function AccountMenu({ user }: AccountMenuProps) {
         />
 
         <span className="flex flex-col">
-          <span className="max-w-40 truncate text-sm font-semibold text-slate-900">
+          <span className="max-w-40 truncate text-sm font-semibold text-slate-900 dark:text-slate-100">
             {user.name}
           </span>
-          <span className="text-xs text-slate-500">{roleLabel}</span>
+          <span className="text-xs text-slate-500 dark:text-slate-400">{roleLabel}</span>
         </span>
       </button>
 
       <dialog ref={dialogRef} className={dialogClass}>
-        <div className="mb-5 flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+        <div className="mb-5 flex items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="flex items-center gap-3">
             <Avatar
               name={user.name}
@@ -73,16 +73,16 @@ export default function AccountMenu({ user }: AccountMenuProps) {
               size={48}
             />
             <div className="min-w-0">
-              <h2 className="truncate text-lg font-semibold text-slate-900">
+              <h2 className="truncate text-lg font-semibold text-slate-900 dark:text-slate-100">
                 {user.name}
               </h2>
-              <p className="truncate text-sm text-slate-500">{user.email}</p>
+              <p className="truncate text-sm text-slate-500 dark:text-slate-400">{user.email}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700"
+            className="rounded-lg p-1 text-slate-400 dark:text-slate-500 transition-colors hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200"
             aria-label={t("common.close")}
           >
             <X size={18} />
@@ -91,18 +91,18 @@ export default function AccountMenu({ user }: AccountMenuProps) {
 
         <dl className="space-y-3 text-sm">
           <div className="flex items-center justify-between gap-4">
-            <dt className="text-slate-500">{t("settings.role")}</dt>
-            <dd className="font-medium text-slate-900">{roleLabel}</dd>
+            <dt className="text-slate-500 dark:text-slate-400">{t("settings.role")}</dt>
+            <dd className="font-medium text-slate-900 dark:text-slate-100">{roleLabel}</dd>
           </div>
           <div className="flex items-center justify-between gap-4">
-            <dt className="text-slate-500">{t("settings.organizationName")}</dt>
-            <dd className="truncate font-medium text-slate-900">
+            <dt className="text-slate-500 dark:text-slate-400">{t("settings.organizationName")}</dt>
+            <dd className="truncate font-medium text-slate-900 dark:text-slate-100">
               {user.organization_name ?? t("settings.noOrganization")}
             </dd>
           </div>
           <div className="flex items-center justify-between gap-4">
-            <dt className="text-slate-500">{t("settings.registeredAt")}</dt>
-            <dd className="font-medium text-slate-900">
+            <dt className="text-slate-500 dark:text-slate-400">{t("settings.registeredAt")}</dt>
+            <dd className="font-medium text-slate-900 dark:text-slate-100">
               {formatDate(user.created_at)}
             </dd>
           </div>
@@ -110,7 +110,7 @@ export default function AccountMenu({ user }: AccountMenuProps) {
 
         <FormError message={error} />
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-slate-200 pt-4">
+        <div className="mt-6 flex flex-col gap-2 border-t border-slate-200 dark:border-slate-800 pt-4">
           <Link
             href={ROUTES.settings}
             onClick={() => dialogRef.current?.close()}

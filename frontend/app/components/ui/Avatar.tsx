@@ -34,7 +34,7 @@ export default function Avatar({
   return (
     <span
       aria-hidden="true"
-      className={`flex shrink-0 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700 ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-500/15 font-semibold text-indigo-700 dark:text-indigo-300 ${className}`}
       style={{
         width: size,
         height: size,

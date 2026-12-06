@@ -60,7 +60,7 @@ export default function AcceptInvitationForm({
           type="email"
           readOnly
           value={email}
-          className={`${inputClass} bg-slate-50 text-slate-500`}
+          className={`${inputClass} bg-slate-50 dark:bg-slate-950 text-slate-500 dark:text-slate-400`}
         />
       </div>
       <div className="flex flex-col gap-1.5">
@@ -87,7 +87,7 @@ export default function AcceptInvitationForm({
           required
           className={inputClass}
         />
-        <p className="text-xs text-slate-500">Минимум 8 символов</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Минимум 8 символов</p>
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="confirm-password" className={formLabelClass}>

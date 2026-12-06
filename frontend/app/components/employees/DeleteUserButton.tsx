@@ -47,21 +47,21 @@ export default function DeleteUserButton({
         Удалить
       </button>
       <dialog ref={dialogRef} className={dialogClass}>
-        <div className="mb-5 border-b border-slate-200 pb-4">
-          <h2 className="text-xl font-semibold text-slate-900">
+        <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
             Удалить сотрудника
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Сотрудник «{userName}» потеряет доступ к организации.
           </p>
         </div>
         <div className="flex flex-col gap-4">
-          <p className="text-sm leading-6 text-slate-700">
+          <p className="text-sm leading-6 text-slate-700 dark:text-slate-300">
             Активные сессии сотрудника будут завершены. Связанные заказы
             сохранятся, но исполнитель будет снят. Это действие нельзя отменить.
           </p>
           <FormError message={error} />
-          <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+          <div className="flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}

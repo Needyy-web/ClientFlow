@@ -20,12 +20,12 @@ export default function EmployeesError({
 
   return (
     <div className="p-8 w-full max-w-[1100px] mx-auto">
-      <div className="rounded-xl border border-red-200 bg-white p-10 text-center shadow-sm">
+      <div className="rounded-xl border border-red-200 dark:border-red-900 bg-white dark:bg-slate-900 p-10 text-center shadow-sm">
         <AlertTriangle className="mx-auto text-red-500" size={32} />
-        <h2 className="mt-4 text-xl font-semibold text-slate-900">
+        <h2 className="mt-4 text-xl font-semibold text-slate-900 dark:text-slate-100">
           Не удалось загрузить сотрудников
         </h2>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
           Проверьте соединение с сервером и попробуйте снова.
         </p>
         <button

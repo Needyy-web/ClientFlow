@@ -86,7 +86,7 @@ export default function Sidebar({ user }: SidebarProps) {
   }
 
   return (
-    <aside className="sticky top-4 flex h-[calc(100vh-2rem)] w-64 shrink-0 flex-col overflow-y-auto rounded-xl bg-white p-4 shadow-sm">
+    <aside className="sticky top-4 flex h-[calc(100vh-2rem)] w-64 shrink-0 flex-col overflow-y-auto rounded-xl bg-white dark:bg-slate-900 p-4 shadow-sm">
       <nav className="flex flex-col gap-1">
         {visibleLinks.map((link) => {
           const isActive =
@@ -97,8 +97,8 @@ export default function Sidebar({ user }: SidebarProps) {
               key={link.href}
               className={`flex h-10 w-full items-center gap-2 rounded-lg px-3 outline-none transition-colors duration-150 focus:ring-2 focus:ring-indigo-100 ${
                 isActive
-                  ? "bg-indigo-50 text-indigo-700"
-                  : "text-slate-700 hover:bg-slate-100"
+                  ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
+                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
               <link.icon size={18} strokeWidth={1.8} />
@@ -109,7 +109,7 @@ export default function Sidebar({ user }: SidebarProps) {
       </nav>
       <FormError message={error} />
       <button
-        className="mt-auto flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 px-3 text-slate-700 transition-colors duration-150 hover:bg-slate-100 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-auto flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 px-3 text-slate-700 dark:text-slate-300 transition-colors duration-150 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
         type="button"
         onClick={handleLogout}
         disabled={isPending}

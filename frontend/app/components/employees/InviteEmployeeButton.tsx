@@ -77,11 +77,11 @@ export default function InviteEmployeeButton() {
         + Пригласить сотрудника
       </button>
       <dialog ref={dialogRef} className={dialogClass} onClose={reset}>
-        <div className="mb-5 border-b border-slate-200 pb-4">
-          <h2 className="text-xl font-semibold text-slate-900">
+        <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
             Пригласить сотрудника
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {created
               ? "Скопируйте ссылку и отправьте её сотруднику"
               : "Укажите email сотрудника, чтобы создать приглашение"}
@@ -89,7 +89,7 @@ export default function InviteEmployeeButton() {
         </div>
         {created ? (
           <div className="flex flex-col gap-4">
-            <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800">
+            <div className="rounded-lg border border-emerald-200 bg-emerald-50 dark:bg-emerald-500/10 p-3 text-sm text-emerald-800 dark:text-emerald-300">
               Приглашение для {created.email} создано. Действует до{" "}
               {formatDate(created.expires_at)}.
             </div>
@@ -106,18 +106,18 @@ export default function InviteEmployeeButton() {
                 className={inputClass}
               />
             </div>
-            <p className="text-xs leading-5 text-slate-500">
+            <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
               Ссылка показывается один раз. После закрытия окна скопировать её
               снова будет нельзя.
             </p>
             {copied ? (
-              <p className="flex items-center gap-1.5 text-sm text-emerald-700">
+              <p className="flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400">
                 <Check size={16} strokeWidth={1.8} />
                 Ссылка скопирована
               </p>
             ) : null}
             <FormError message={copyError} />
-            <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+            <div className="flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
@@ -148,13 +148,13 @@ export default function InviteEmployeeButton() {
                 required
                 className={inputClass}
               />
-              <p className="text-xs leading-5 text-slate-500">
+              <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
                 Сотрудник зарегистрируется по ссылке и получит роль
                 «Сотрудник».
               </p>
             </div>
             <FormError message={error} />
-            <div className="flex items-center justify-end gap-3 border-t border-slate-200 pt-4">
+            <div className="flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}

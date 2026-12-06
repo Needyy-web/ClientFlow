@@ -50,7 +50,7 @@ export default function OrdersTable(props: OrdersTableProps) {
     <div className={tableWrapperClass}>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[1040px]">
-          <thead className="bg-slate-100">
+          <thead className="bg-slate-100 dark:bg-slate-800">
             <tr>
               {tableHeaders.map((header) => (
                 <th key={header} className={tableHeaderCellClass}>
@@ -64,11 +64,11 @@ export default function OrdersTable(props: OrdersTableProps) {
               orders.map((order) => (
                 <tr
                   key={order.id}
-                  className="transition-colors duration-150 hover:bg-slate-50"
+                  className="transition-colors duration-150 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                 >
                   <td className={tableCellClass}>
                     <Link
-                      className="inline-flex rounded-md px-2 py-1 font-medium text-slate-900 transition-colors hover:bg-indigo-50 hover:text-indigo-700"
+                      className="inline-flex rounded-md px-2 py-1 font-medium text-slate-900 dark:text-slate-100 transition-colors hover:bg-indigo-50 hover:text-indigo-700 dark:hover:bg-indigo-500/10 dark:hover:text-indigo-300"
                       href={`${ROUTES.orders}/${order.id}`}
                     >
                       {order.title}
@@ -114,7 +114,7 @@ export default function OrdersTable(props: OrdersTableProps) {
               <tr>
                 <td
                   colSpan={tableHeaders.length}
-                  className="p-8 text-center text-sm text-slate-500"
+                  className="p-8 text-center text-sm text-slate-500 dark:text-slate-400"
                 >
                   {emptyLabel}
                 </td>
