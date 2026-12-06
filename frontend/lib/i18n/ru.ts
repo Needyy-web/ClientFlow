@@ -83,29 +83,54 @@ export const ru = {
   "auth.invitationTitle": "Приглашение в ClientFlow",
   "auth.invitationSubtitle": "Завершите регистрацию сотрудника",
 
-  "landing.eyebrow": "CRM для B2B-команд",
-  "landing.title": "Порядок в клиентах, заказах и сроках",
+  "landing.navFeatures": "Возможности",
+  "landing.navHow": "Как это работает",
+  "landing.navSecurity": "Безопасность",
+  "landing.eyebrow": "CRM для B2B-заказов",
+  "landing.title": "Клиенты, заказы и команда — без хаоса в таблицах",
   "landing.subtitle":
-    "ClientFlow помогает небольшой команде вести клиентские компании, заказы и сотрудников в одном рабочем пространстве.",
+    "ClientFlow — рабочее пространство для небольшой B2B-команды: клиентские компании, заказы со статусами и исполнителями, архив и роли сотрудников в одном месте.",
   "landing.ctaPrimary": "Создать аккаунт",
   "landing.ctaSecondary": "Войти",
-  "landing.audienceTitle": "Для кого",
-  "landing.audienceText":
-    "Для студий, агентств, отделов продаж и сервисных компаний, которым нужен понятный учёт B2B-заказов без тяжёлой CRM.",
-  "landing.featuresTitle": "Что внутри",
-  "landing.featureClients": "Клиентские компании и контакты",
-  "landing.featureOrders": "Заказы, статусы, исполнители и сроки",
-  "landing.featureTeam": "Сотрудники, роли и приглашения",
-  "landing.featureArchive": "Архив завершённых и отменённых заказов",
-  "landing.featureSecurity": "Изоляция данных организаций",
-  "landing.featureSettings": "Настройки профиля и организации",
-  "landing.stepsTitle": "Как начать",
-  "landing.stepAccount": "Создайте аккаунт и подтвердите почту",
-  "landing.stepOrganization": "Создайте организацию или примите приглашение",
-  "landing.stepWork": "Добавьте клиентов и первые заказы",
-  "landing.finalTitle": "Готовы навести порядок в заказах?",
-  "landing.finalText":
+  "landing.note":
     "Регистрация занимает минуту. Организацию можно создать сразу после подтверждения почты.",
+  "landing.workflowTitle": "Один заказ — один понятный путь",
+  "landing.workflowText":
+    "Новый заказ проходит путь до выполнения или отмены. Завершённые остаются в архиве.",
+  "landing.featuresTitle": "Что уже работает",
+  "landing.audienceText":
+    "Для студий, агентств и отделов продаж, которым нужен понятный учёт B2B-заказов без тяжёлой CRM.",
+  "landing.featureClientsTitle": "Клиенты и заказы связаны",
+  "landing.featureClientsText":
+    "Клиентская компания, контакты и её заказы — в одном месте. Не нужно сверять две таблицы вручную.",
+  "landing.featureOrdersTitle": "Статус, исполнитель и срок",
+  "landing.featureOrdersText":
+    "Видно, на каком этапе заказ, кто за него отвечает и когда он нужен. Без вопросов в чате.",
+  "landing.featureTeamTitle": "Роли и приглашения",
+  "landing.featureTeamText":
+    "Owner, Admin и Employee получают разные права. Новый сотрудник присоединяется по ссылке из письма.",
+  "landing.featureArchiveTitle": "Архив вместо удаления",
+  "landing.featureArchiveText":
+    "Завершённые и отменённые заказы остаются в архиве. История не пропадает вместе с фильтрами.",
+  "landing.stepsTitle": "Как начать",
+  "landing.stepAccountTitle": "Аккаунт",
+  "landing.stepAccountText":
+    "Подтвердите почту — и рабочее пространство готово к настройке.",
+  "landing.stepOrganizationTitle": "Организация",
+  "landing.stepOrganizationText":
+    "Создайте свою или примите приглашение от коллеги.",
+  "landing.stepWorkTitle": "Первые заказы",
+  "landing.stepWorkText": "Добавьте клиентов и заказы, пригласите команду.",
+  "landing.securityTitle": "Данные одной организации не видны другой",
+  "landing.securityText":
+    "ClientFlow разделяет рабочие пространства на уровне запросов: клиенты, заказы и сотрудники привязаны к организации, а роли ограничивают опасные действия.",
+  "landing.securityPoint1": "Каждый запрос проверяет организацию пользователя",
+  "landing.securityPoint2":
+    "Сессионные токены хранятся как хеши и истекают",
+  "landing.securityPoint3": "Права Owner, Admin и Employee различаются",
+  "landing.finalTitle": "Начните с одной организации",
+  "landing.finalText":
+    "Создайте аккаунт, подтвердите почту и пригласите команду. Остальное — в рабочем пространстве.",
   "landing.footer": "ClientFlow — учебная CRM для управления B2B-заказами.",
 
   "dashboard.title": "Главная",

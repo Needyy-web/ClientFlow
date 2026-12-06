@@ -2,26 +2,22 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
   ArrowRight,
+  Archive,
   BookText,
-  Building2,
-  CalendarClock,
-  CheckCircle2,
-  Layers,
-  LockKeyhole,
-  Settings,
-  Sparkles,
+  Check,
+  Link2,
+  ShieldCheck,
   UserPlus,
-  Users,
 } from "lucide-react";
 
-import { buttonPrimaryClass, buttonSecondaryClass } from "@/app/config/ui";
-import { getCurrentUserOptional } from "@/lib/data/auth";
+import LandingPreview from "@/app/components/landing/LandingPreview";
+import { buttonPrimaryClass } from "@/app/config/ui";
+import { statusConfig } from "@/app/config/order-status";
 import { ROUTES } from "@/lib/constants";
+import { getCurrentUserOptional } from "@/lib/data/auth";
 import { getDictionary, translate } from "@/lib/i18n";
 
 export const instant = false;
-
-const featureIcons = [Users, BookText, CalendarClock, Layers, LockKeyhole, Settings];
 
 export default async function LandingPage() {
   const user = await getCurrentUserOptional();
@@ -33,255 +29,337 @@ export default async function LandingPage() {
   const t = (key: Parameters<typeof translate>[1]) => translate(dictionary, key);
 
   const features = [
-    t("landing.featureClients"),
-    t("landing.featureOrders"),
-    t("landing.featureTeam"),
-    t("landing.featureArchive"),
-    t("landing.featureSecurity"),
-    t("landing.featureSettings"),
+    {
+      icon: Link2,
+      title: t("landing.featureClientsTitle"),
+      text: t("landing.featureClientsText"),
+    },
+    {
+      icon: BookText,
+      title: t("landing.featureOrdersTitle"),
+      text: t("landing.featureOrdersText"),
+    },
+    {
+      icon: UserPlus,
+      title: t("landing.featureTeamTitle"),
+      text: t("landing.featureTeamText"),
+    },
+    {
+      icon: Archive,
+      title: t("landing.featureArchiveTitle"),
+      text: t("landing.featureArchiveText"),
+    },
   ];
 
   const steps = [
-    t("landing.stepAccount"),
-    t("landing.stepOrganization"),
-    t("landing.stepWork"),
+    {
+      title: t("landing.stepAccountTitle"),
+      text: t("landing.stepAccountText"),
+    },
+    {
+      title: t("landing.stepOrganizationTitle"),
+      text: t("landing.stepOrganizationText"),
+    },
+    {
+      title: t("landing.stepWorkTitle"),
+      text: t("landing.stepWorkText"),
+    },
+  ];
+
+  const securityPoints = [
+    t("landing.securityPoint1"),
+    t("landing.securityPoint2"),
+    t("landing.securityPoint3"),
+  ];
+
+  const workflow = [
+    {
+      label: statusConfig.New.label,
+      className: statusConfig.New.className,
+    },
+    {
+      label: statusConfig["In Progress"].label,
+      className: statusConfig["In Progress"].className,
+    },
+    {
+      label: statusConfig.Completed.label,
+      className: statusConfig.Completed.className,
+    },
+    {
+      label: statusConfig.Cancelled.label,
+      className: statusConfig.Cancelled.className,
+    },
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 h-[36rem] w-[36rem] -translate-x-1/2 rounded-full bg-indigo-600/20 blur-3xl" />
-        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(148,163,184,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.07)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-      </div>
-
-      <div className="relative">
-        <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
-          <div className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300 ring-1 ring-indigo-400/30">
-              <Sparkles size={18} />
+    <div className="min-h-screen bg-white text-slate-900">
+      <header className="border-b border-slate-200">
+        <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6">
+          <Link
+            href={ROUTES.home}
+            className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-slate-950"
+          >
+            <span className="flex size-8 items-center justify-center rounded-lg bg-indigo-600 text-[13px] font-bold text-white">
+              C
             </span>
             ClientFlow
-          </div>
-          <nav className="flex items-center gap-2">
+          </Link>
+
+          <nav
+            aria-label="Основная навигация"
+            className="hidden items-center gap-7 text-sm text-slate-600 md:flex"
+          >
+            <a
+              href="#features"
+              className="transition-colors hover:text-slate-900"
+            >
+              {t("landing.navFeatures")}
+            </a>
+            <a href="#how" className="transition-colors hover:text-slate-900">
+              {t("landing.navHow")}
+            </a>
+            <a
+              href="#security"
+              className="transition-colors hover:text-slate-900"
+            >
+              {t("landing.navSecurity")}
+            </a>
+          </nav>
+
+          <div className="flex items-center gap-1 sm:gap-2">
             <Link
               href={ROUTES.login}
-              className="inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+              className="hidden h-10 items-center rounded-lg px-3 text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 sm:inline-flex"
             >
               {t("landing.ctaSecondary")}
             </Link>
-            <Link
-              href={ROUTES.register}
-              className={`${buttonPrimaryClass} hidden sm:inline-flex`}
-            >
+            <Link href={ROUTES.register} className={buttonPrimaryClass}>
               {t("landing.ctaPrimary")}
             </Link>
-          </nav>
-        </header>
+          </div>
+        </div>
+      </header>
 
-        <main>
-          <section className="mx-auto grid w-full max-w-6xl gap-14 px-6 pb-24 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:pt-24">
-            <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-indigo-400/20 bg-indigo-500/10 px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-indigo-300">
-                <Sparkles size={14} />
-                {t("landing.eyebrow")}
-              </p>
-              <h1 className="mt-6 max-w-2xl text-5xl font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
-                {t("landing.title")}
-              </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-300">
-                {t("landing.subtitle")}
-              </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link href={ROUTES.register} className={buttonPrimaryClass}>
-                  {t("landing.ctaPrimary")}
-                  <ArrowRight size={18} />
-                </Link>
-                <Link
-                  href={ROUTES.login}
-                  className={`${buttonSecondaryClass} border-white/15 bg-white/5 text-slate-100 hover:bg-white/10`}
-                >
-                  {t("landing.ctaSecondary")}
-                </Link>
-              </div>
-              <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-slate-400">
-                {[
-                  t("landing.featureSecurity"),
-                  t("landing.featureTeam"),
-                  t("landing.featureArchive"),
-                ].map((item) => (
-                  <span key={item} className="inline-flex items-center gap-2">
-                    <CheckCircle2 size={16} className="text-emerald-400" />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-indigo-500/20 via-transparent to-violet-500/10 blur-2xl" />
-              <div className="relative rounded-3xl border border-white/10 bg-white/[0.04] p-5 shadow-2xl backdrop-blur">
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div className="flex items-center gap-2 text-sm font-medium text-slate-200">
-                    <Building2 size={18} className="text-indigo-300" />
-                    {t("dashboard.organization")}
-                  </div>
-                  <span className="rounded-full bg-emerald-400/10 px-3 py-1 text-xs font-medium text-emerald-300">
-                    {t("nav.workspace")}
-                  </span>
-                </div>
-
-                <div className="mt-5 grid grid-cols-2 gap-3">
-                  {[
-                    [t("dashboard.clients"), "24"],
-                    [t("dashboard.activeOrders"), "12"],
-                    [t("dashboard.archivedOrders"), "36"],
-                    [t("dashboard.employees"), "8"],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="rounded-2xl border border-white/10 bg-slate-900/60 p-4"
-                    >
-                      <p className="text-xs text-slate-400">{label}</p>
-                      <p className="mt-2 text-2xl font-semibold text-white">
-                        {value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-3 rounded-2xl border border-white/10 bg-slate-900/60 p-4">
-                  <p className="text-xs font-medium uppercase tracking-wider text-slate-400">
-                    {t("dashboard.recentOrders")}
-                  </p>
-                  <div className="mt-3 space-y-3">
-                    {[
-                      "Редизайн корпоративного сайта",
-                      "Интеграция с CRM",
-                      "Поддержка интернет-магазина",
-                    ].map((title, index) => (
-                      <div
-                        key={title}
-                        className="flex items-center justify-between gap-3"
-                      >
-                        <span className="truncate text-sm text-slate-200">
-                          {title}
-                        </span>
-                        <span
-                          className={[
-                            "shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium",
-                            index === 0
-                              ? "bg-indigo-400/10 text-indigo-300"
-                              : index === 1
-                                ? "bg-amber-400/10 text-amber-300"
-                                : "bg-emerald-400/10 text-emerald-300",
-                          ].join(" ")}
-                        >
-                          {index === 0
-                            ? "In Progress"
-                            : index === 1
-                              ? "New"
-                              : "Completed"}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="border-y border-white/10 bg-white/[0.02]">
-            <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[0.8fr_1.2fr]">
-              <div>
-                <p className="text-sm font-medium uppercase tracking-[0.18em] text-indigo-300">
-                  {t("landing.audienceTitle")}
-                </p>
-                <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white">
-                  {t("landing.audienceTitle")}
-                </h2>
-                <p className="mt-4 text-base leading-7 text-slate-400">
-                  {t("landing.audienceText")}
-                </p>
-              </div>
-
-              <div>
-                <p className="text-sm font-medium uppercase tracking-[0.18em] text-indigo-300">
-                  {t("landing.featuresTitle")}
-                </p>
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {features.map((feature, index) => {
-                    const Icon = featureIcons[index] ?? CheckCircle2;
-                    return (
-                      <div
-                        key={feature}
-                        className="flex items-start gap-3 rounded-2xl border border-white/10 bg-slate-900/40 p-4"
-                      >
-                        <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500/10 text-indigo-300">
-                          <Icon size={18} />
-                        </span>
-                        <span className="text-sm leading-6 text-slate-200">
-                          {feature}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="mx-auto w-full max-w-6xl px-6 py-20">
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-indigo-300">
-              {t("landing.stepsTitle")}
+      <main>
+        <section className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 pb-16 pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16 lg:pb-24 lg:pt-20">
+          <div className="min-w-0">
+            <p className="text-sm font-medium text-indigo-600">
+              {t("landing.eyebrow")}
             </p>
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {steps.map((step, index) => (
-                <div
-                  key={step}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] p-6"
-                >
-                  <span className="flex size-10 items-center justify-center rounded-full bg-indigo-500/15 text-sm font-semibold text-indigo-300 ring-1 ring-indigo-400/20">
-                    {index + 1}
+            <h1 className="mt-4 max-w-[34rem] text-[2.6rem] font-semibold leading-[1.06] tracking-[-0.035em] text-slate-950 sm:text-5xl">
+              {t("landing.title")}
+            </h1>
+            <p className="mt-5 max-w-[34rem] text-base leading-7 text-slate-600">
+              {t("landing.subtitle")}
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link href={ROUTES.register} className={buttonPrimaryClass}>
+                {t("landing.ctaPrimary")}
+                <ArrowRight size={16} />
+              </Link>
+              <Link
+                href={ROUTES.login}
+                className="text-sm font-medium text-slate-600 underline-offset-4 transition-colors hover:text-slate-900 hover:underline"
+              >
+                {t("landing.ctaSecondary")}
+              </Link>
+            </div>
+            <p className="mt-5 max-w-md text-xs leading-5 text-slate-500">
+              {t("landing.note")}
+            </p>
+          </div>
+
+          <LandingPreview />
+        </section>
+
+        <section className="border-y border-slate-200 bg-slate-50">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 px-6 py-7 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-md">
+              <p className="text-sm font-semibold text-slate-900">
+                {t("landing.workflowTitle")}
+              </p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                {t("landing.workflowText")}
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {workflow.map((stage, index) => (
+                <span key={stage.label} className="flex items-center gap-2">
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${stage.className}`}
+                  >
+                    {stage.label}
                   </span>
-                  <p className="mt-5 text-base leading-7 text-slate-200">
-                    {step}
-                  </p>
-                </div>
+                  {index < workflow.length - 1 ? (
+                    <ArrowRight size={14} className="text-slate-400" />
+                  ) : null}
+                </span>
               ))}
             </div>
-          </section>
-
-          <section className="mx-auto w-full max-w-6xl px-6 pb-24">
-            <div className="relative overflow-hidden rounded-3xl border border-indigo-400/20 bg-gradient-to-br from-indigo-600/20 via-slate-900 to-violet-600/10 p-10 text-center shadow-2xl">
-              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(129,140,248,0.18),transparent_55%)]" />
-              <div className="relative">
-                <UserPlus size={30} className="mx-auto text-indigo-300" />
-                <h2 className="mt-5 text-3xl font-semibold tracking-tight text-white">
-                  {t("landing.finalTitle")}
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-300">
-                  {t("landing.finalText")}
-                </p>
-                <Link
-                  href={ROUTES.register}
-                  className={`${buttonPrimaryClass} mt-8`}
-                >
-                  {t("landing.ctaPrimary")}
-                  <ArrowRight size={18} />
-                </Link>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        <footer className="border-t border-white/10">
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-3 px-6 py-8 text-sm text-slate-500 sm:flex-row">
-            <span>{t("landing.footer")}</span>
-            <span>© {new Date().getFullYear()} ClientFlow</span>
           </div>
-        </footer>
-      </div>
+        </section>
+
+        <section
+          id="features"
+          className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16"
+        >
+          <div>
+            <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+              {t("landing.featuresTitle")}
+            </h2>
+            <p className="mt-4 max-w-sm text-sm leading-6 text-slate-600">
+              {t("landing.audienceText")}
+            </p>
+          </div>
+
+          <div className="divide-y divide-slate-200 border-y border-slate-200">
+            {features.map((feature) => (
+              <div key={feature.title} className="flex gap-4 py-6">
+                <span className="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600">
+                  <feature.icon size={18} strokeWidth={1.8} />
+                </span>
+                <div>
+                  <h3 className="text-sm font-semibold text-slate-900">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                    {feature.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="how" className="mx-auto w-full max-w-6xl px-6 pb-20">
+          <h2 className="text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+            {t("landing.stepsTitle")}
+          </h2>
+          <div className="mt-8 grid gap-8 border-t border-slate-200 pt-8 sm:grid-cols-3 sm:gap-10">
+            {steps.map((step, index) => (
+              <div key={step.title}>
+                <span className="font-mono text-xs font-medium text-indigo-600">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-3 text-base font-semibold text-slate-900">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  {step.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="security" className="border-y border-slate-200 bg-slate-50">
+          <div className="mx-auto grid w-full max-w-6xl gap-10 px-6 py-20 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <span className="flex size-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-emerald-600">
+                <ShieldCheck size={20} strokeWidth={1.8} />
+              </span>
+              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">
+                {t("landing.securityTitle")}
+              </h2>
+              <p className="mt-4 max-w-lg text-sm leading-6 text-slate-600">
+                {t("landing.securityText")}
+              </p>
+            </div>
+
+            <ul className="divide-y divide-slate-200 border-y border-slate-200">
+              {securityPoints.map((point) => (
+                <li
+                  key={point}
+                  className="flex items-start gap-3 py-4 text-sm leading-6 text-slate-700"
+                >
+                  <Check
+                    size={16}
+                    className="mt-1 shrink-0 text-emerald-600"
+                    strokeWidth={2.2}
+                  />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="mx-auto w-full max-w-3xl px-6 py-20 text-center sm:py-24">
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">
+            {t("landing.finalTitle")}
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-slate-600">
+            {t("landing.finalText")}
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+            <Link href={ROUTES.register} className={buttonPrimaryClass}>
+              {t("landing.ctaPrimary")}
+              <ArrowRight size={16} />
+            </Link>
+            <Link
+              href={ROUTES.login}
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900"
+            >
+              {t("landing.ctaSecondary")}
+            </Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="border-t border-slate-200">
+        <div className="mx-auto w-full max-w-6xl px-6 py-10">
+          <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
+            <div className="max-w-sm">
+              <div className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-900">
+                <span className="flex size-7 items-center justify-center rounded-md bg-indigo-600 text-[11px] font-bold text-white">
+                  C
+                </span>
+                ClientFlow
+              </div>
+              <p className="mt-3 text-sm leading-6 text-slate-500">
+                {t("landing.footer")}
+              </p>
+            </div>
+
+            <nav
+              aria-label="Ссылки в подвале"
+              className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600"
+            >
+              <a
+                href="#features"
+                className="transition-colors hover:text-slate-900"
+              >
+                {t("landing.navFeatures")}
+              </a>
+              <a href="#how" className="transition-colors hover:text-slate-900">
+                {t("landing.navHow")}
+              </a>
+              <a
+                href="#security"
+                className="transition-colors hover:text-slate-900"
+              >
+                {t("landing.navSecurity")}
+              </a>
+              <Link
+                href={ROUTES.login}
+                className="transition-colors hover:text-slate-900"
+              >
+                {t("landing.ctaSecondary")}
+              </Link>
+              <Link
+                href={ROUTES.register}
+                className="transition-colors hover:text-slate-900"
+              >
+                {t("landing.ctaPrimary")}
+              </Link>
+            </nav>
+          </div>
+
+          <div className="mt-8 border-t border-slate-100 pt-6 text-xs text-slate-400">
+            © ClientFlow
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

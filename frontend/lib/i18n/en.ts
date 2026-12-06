@@ -83,29 +83,57 @@ export const en: Dictionary = {
   "auth.invitationTitle": "Invitation to ClientFlow",
   "auth.invitationSubtitle": "Complete your employee registration",
 
-  "landing.eyebrow": "CRM for B2B teams",
-  "landing.title": "Keep clients, orders and deadlines in order",
+  "landing.navFeatures": "Features",
+  "landing.navHow": "How it works",
+  "landing.navSecurity": "Security",
+  "landing.eyebrow": "CRM for B2B orders",
+  "landing.title": "Clients, orders and your team — without spreadsheet chaos",
   "landing.subtitle":
-    "ClientFlow helps a small team manage client companies, orders and employees in one workspace.",
+    "ClientFlow is a workspace for a small B2B team: client companies, orders with statuses and assignees, an archive and employee roles in one place.",
   "landing.ctaPrimary": "Create an account",
   "landing.ctaSecondary": "Sign in",
-  "landing.audienceTitle": "Who it is for",
-  "landing.audienceText":
-    "For studios, agencies, sales teams and service companies that need clear B2B order tracking without a heavy CRM.",
-  "landing.featuresTitle": "What is inside",
-  "landing.featureClients": "Client companies and contacts",
-  "landing.featureOrders": "Orders, statuses, assignees and deadlines",
-  "landing.featureTeam": "Employees, roles and invitations",
-  "landing.featureArchive": "Archive of completed and cancelled orders",
-  "landing.featureSecurity": "Organization data isolation",
-  "landing.featureSettings": "Profile and organization settings",
-  "landing.stepsTitle": "How to start",
-  "landing.stepAccount": "Create an account and verify your email",
-  "landing.stepOrganization": "Create an organization or accept an invitation",
-  "landing.stepWork": "Add clients and your first orders",
-  "landing.finalTitle": "Ready to bring order to your work?",
-  "landing.finalText":
+  "landing.note":
     "Signing up takes a minute. You can create an organization right after verifying your email.",
+  "landing.workflowTitle": "One order, one clear path",
+  "landing.workflowText":
+    "A new order moves through work to completion or cancellation. Finished orders stay in the archive.",
+  "landing.featuresTitle": "What already works",
+  "landing.audienceText":
+    "For studios, agencies and sales teams that track B2B orders without a heavy CRM.",
+  "landing.featureClientsTitle": "Clients and orders are connected",
+  "landing.featureClientsText":
+    "A client company, its contacts and orders live in one place. No need to reconcile two tables by hand.",
+  "landing.featureOrdersTitle": "Status, assignee and due date",
+  "landing.featureOrdersText":
+    "See where an order stands, who owns it and when it is needed. No status questions in chat.",
+  "landing.featureTeamTitle": "Roles and invitations",
+  "landing.featureTeamText":
+    "Owner, Admin and Employee have different permissions. A new teammate joins through an email link.",
+  "landing.featureArchiveTitle": "Archive instead of deletion",
+  "landing.featureArchiveText":
+    "Completed and cancelled orders stay in the archive. History does not disappear with a filter.",
+  "landing.stepsTitle": "How to start",
+  "landing.stepAccountTitle": "Account",
+  "landing.stepAccountText":
+    "Verify your email and the workspace is ready to set up.",
+  "landing.stepOrganizationTitle": "Organization",
+  "landing.stepOrganizationText":
+    "Create your own or accept a teammate's invitation.",
+  "landing.stepWorkTitle": "First orders",
+  "landing.stepWorkText":
+    "Add clients and orders, then invite the team.",
+  "landing.securityTitle": "One organization's data is invisible to another",
+  "landing.securityText":
+    "ClientFlow keeps workspaces apart at the request level: clients, orders and employees belong to an organization, and roles limit sensitive actions.",
+  "landing.securityPoint1":
+    "Every request checks the user's organization",
+  "landing.securityPoint2":
+    "Session tokens are stored as hashes and expire",
+  "landing.securityPoint3":
+    "Owner, Admin and Employee permissions differ",
+  "landing.finalTitle": "Start with one organization",
+  "landing.finalText":
+    "Create an account, verify your email and invite your team. The rest happens in the workspace.",
   "landing.footer": "ClientFlow is a learning CRM for managing B2B orders.",
 
   "dashboard.title": "Home",
