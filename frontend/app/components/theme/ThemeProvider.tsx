@@ -42,12 +42,11 @@ export default function ThemeProvider({
     setThemeState(initialTheme);
   }
 
-  // The wrapper below applies the theme during server rendering (no flash),
-  // while the root class keeps native scrollbars and form controls in sync.
+  // The wrapper below applies the theme during server rendering (no flash).
+  // Only `color-scheme` goes on the root: a root `theme-dark` class would leak
+  // into public pages after navigation and fight their own saved theme.
   useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("theme-dark", theme === "dark");
-    root.style.colorScheme = theme;
+    document.documentElement.style.colorScheme = theme;
   }, [theme]);
 
   async function setTheme(nextTheme: Theme) {

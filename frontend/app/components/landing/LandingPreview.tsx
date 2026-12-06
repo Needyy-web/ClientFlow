@@ -60,21 +60,21 @@ export default function LandingPreview() {
   return (
     <div
       aria-hidden="true"
-      className="w-full min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)]"
+      className="w-full min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_30px_80px_-40px_rgba(15,23,42,0.35)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-[0_30px_80px_-40px_rgba(0,0,0,0.8)]"
     >
-      <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
-        <span className="size-2 rounded-full bg-slate-300" />
-        <span className="size-2 rounded-full bg-slate-300" />
-        <span className="size-2 rounded-full bg-slate-300" />
-        <div className="ml-3 flex h-6 min-w-0 flex-1 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 text-[10px] text-slate-400">
+      <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-950/60">
+        <span className="size-2 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <span className="size-2 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <span className="size-2 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <div className="ml-3 flex h-6 min-w-0 flex-1 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2 text-[10px] text-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-500">
           <span className="size-1.5 rounded-full bg-emerald-500" />
           clientflow.app/orders
         </div>
       </div>
 
       <div className="flex">
-        <div className="hidden w-36 shrink-0 border-r border-slate-200 bg-slate-50/60 p-3 sm:block">
-          <div className="mb-4 flex items-center gap-1.5 text-[11px] font-semibold text-slate-900">
+        <div className="hidden w-36 shrink-0 border-r border-slate-200 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-950/40 sm:block">
+          <div className="mb-4 flex items-center gap-1.5 text-[11px] font-semibold text-slate-900 dark:text-slate-100">
             <span className="flex size-5 items-center justify-center rounded-md bg-indigo-600 text-[10px] font-bold text-white">
               C
             </span>
@@ -87,8 +87,8 @@ export default function LandingPreview() {
                 key={item.label}
                 className={`flex items-center gap-2 rounded-md px-2 py-1.5 text-[11px] ${
                   item.active
-                    ? "bg-indigo-50 font-medium text-indigo-700"
-                    : "text-slate-500"
+                    ? "bg-indigo-50 font-medium text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-300"
+                    : "text-slate-500 dark:text-slate-400"
                 }`}
               >
                 <item.icon size={13} strokeWidth={1.8} />
@@ -99,10 +99,10 @@ export default function LandingPreview() {
         </div>
 
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3">
+          <div className="flex items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-slate-800">
             <div className="min-w-0">
-              <p className="text-[13px] font-semibold text-slate-900">Заказы</p>
-              <p className="mt-0.5 text-[10px] text-slate-500">
+              <p className="text-[13px] font-semibold text-slate-900 dark:text-slate-100">Заказы</p>
+              <p className="mt-0.5 text-[10px] text-slate-500 dark:text-slate-400">
                 Активные заказы организации
               </p>
             </div>
@@ -111,15 +111,15 @@ export default function LandingPreview() {
             </span>
           </div>
 
-          <div className="flex gap-4 border-b border-slate-200 px-4 text-[11px]">
-            <span className="border-b-2 border-indigo-600 py-2 font-medium text-slate-900">
+          <div className="flex gap-4 border-b border-slate-200 px-4 text-[11px] dark:border-slate-800">
+            <span className="border-b-2 border-indigo-600 py-2 font-medium text-slate-900 dark:text-slate-100">
               Активные
             </span>
-            <span className="py-2 text-slate-500">Архив</span>
+            <span className="py-2 text-slate-500 dark:text-slate-400">Архив</span>
           </div>
 
           <table className="w-full table-fixed text-left">
-            <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
+            <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500 dark:bg-slate-950/40 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-2 font-medium">Заказ</th>
                 <th className="hidden w-[26%] px-3 py-2 font-medium sm:table-cell">
@@ -134,13 +134,13 @@ export default function LandingPreview() {
               {orders.map((order) => (
                 <tr
                   key={order.title}
-                  className="border-t border-slate-100 first:border-t-0"
+                  className="border-t border-slate-100 first:border-t-0 dark:border-slate-800"
                 >
                   <td className="px-4 py-3">
-                    <p className="truncate text-[12px] font-medium text-slate-900">
+                    <p className="truncate text-[12px] font-medium text-slate-900 dark:text-slate-100">
                       {order.title}
                     </p>
-                    <p className="mt-0.5 truncate text-[10px] text-slate-500">
+                    <p className="mt-0.5 truncate text-[10px] text-slate-500 dark:text-slate-400">
                       {order.due === "—"
                         ? order.company
                         : `${order.company} · ${order.due}`}
@@ -149,7 +149,7 @@ export default function LandingPreview() {
                   <td className="hidden px-3 py-3 sm:table-cell">
                     <span className="flex items-center gap-1.5">
                       <Avatar name={order.assignee} size={18} />
-                      <span className="truncate text-[11px] text-slate-600">
+                      <span className="truncate text-[11px] text-slate-600 dark:text-slate-400">
                         {order.assignee.split(" ")[0]}
                       </span>
                     </span>
