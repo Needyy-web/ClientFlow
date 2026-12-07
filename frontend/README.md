@@ -22,7 +22,7 @@ Open `http://127.0.0.1:3000`. The API defaults in the example use port 8000. The
 
 ## Full-stack browser smoke test
 
-Use a fresh demo DB with current migrations. Configure the API to use that database, set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=11025`, `SMTP_TLS=false`, and set `FRONTEND_URL=http://127.0.0.1:3000`. Leave SMTP user and password empty. Start the API on 8100 and set both frontend API URLs to `http://127.0.0.1:8100` before building or starting the frontend.
+Use a fresh demo DB with current migrations. Configure the API to use that database, set `SMTP_HOST=127.0.0.1`, `SMTP_PORT=11025`, `SMTP_TLS=false`, and set `FRONTEND_URL=http://127.0.0.1:3000`. Leave SMTP user and password empty. Start the API on 8100. For same-origin testing, build and start the frontend with `API_BASE_URL=http://127.0.0.1:8100` and `NEXT_PUBLIC_API_BASE_URL=/api`, then run the browser script with `E2E_API_URL=http://127.0.0.1:3000/api`. For direct-access testing, set both frontend API URLs to `http://127.0.0.1:8100` and use the default `E2E_API_URL`.
 
 ```sh
 python -m venv .venv-e2e
@@ -34,14 +34,17 @@ python e2e/smoke.py
 
 The script starts a loopback-only SMTP receiver, registers users with synthetic addresses, exercises two organizations and captures the actual browser. It expects a test instance and creates records there. Set `E2E_CHROMIUM` to use a compatible system Chromium, and `E2E_SCREENSHOTS` to select an output directory. Defaults are `test-results/screenshots/`. The user journeys include registration, email confirmation, login, company creation and editing, Dashboard order creation, invitation, assignment, notifications, archiving and restoring, preferences, logout and isolation.
 
-## Production
+## Production and ONREZA
 
 1. Configure the backend using its deployment guide and confirm `/health/ready`.
-2. Set `API_BASE_URL` to FastAPI’s internal URL and `NEXT_PUBLIC_API_BASE_URL=/api` before building.
-3. Serve Next.js over HTTPS. Send browser requests under `/api/*` to FastAPI with the prefix removed, except for the Next.js `/api/avatar` handler. This keeps the session cookie on the frontend origin.
-4. Do not cache pages or API responses carrying account data, token URLs or session cookies at the edge. Suppress query strings and token paths in proxy logs. Keep FastAPI’s internal base URL out of browser variables.
+2. Set `API_BASE_URL` to the server-side FastAPI URL (for example, `https://api.example.com`) and `NEXT_PUBLIC_API_BASE_URL=/api`. Set both in the build and runtime environments.
+3. Use the Next.js server preset on ONREZA with Node.js 24, build command `npm run build` and output directory `.next`. For a custom start command, use `npm start -- --hostname 0.0.0.0` so the process listens on the injected `PORT`. [ONREZA Next.js documentation](https://docs.onreza.ru/projects/frameworks/)
+4. Serve the frontend over HTTPS. Next.js forwards unmatched `/api/*` paths to the backend with the prefix removed. The local `/api/avatar` handler takes priority. The backend's `FRONTEND_ORIGINS` must include the exact public frontend origin.
+5. Disable edge caching for authenticated responses and token URLs. Redact query strings and token paths in proxy logs. Use credential-free API URLs and keep the server URL out of `NEXT_PUBLIC_*` variables.
 
-Set both URLs before starting the app. The public variable is inlined when Next builds. Production requires both values. Changing the public endpoint requires a rebuild.
+Next.js writes the rewrite destination at build time and inlines the public API variable in the browser bundle. Rebuild when changing either value. Keep the server-side API value consistent at runtime. An existing outer proxy can still handle `/api/*` if it preserves the local avatar route.
+
+For local Docker Compose, `API_BASE_URL` can use the backend's Compose service name (for example, `http://backend:8000`). Leave the browser URL absolute (for example, `http://localhost:8000`) to keep a setup that already exposes the backend directly. Set it to `/api` if only the frontend port is published.
 
 ## Known limits
 

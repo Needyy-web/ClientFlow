@@ -3,6 +3,7 @@
 import os
 import re
 import time
+from base64 import b64decode
 from datetime import UTC, datetime, timedelta
 from email import policy
 from email.parser import BytesParser
@@ -125,6 +126,7 @@ def scenario(browser):
     failures = []
     page.on("pageerror", lambda error: failures.append(str(error)))
 
+    assert owner.request.get(FRONTEND + "/api/avatar?v=before-login").status == 401
     page.goto(FRONTEND)
     expect(page.get_by_role("button", name="Switch to dark theme")).to_be_visible()
     expect(page.locator("aside")).to_have_count(0)
@@ -151,6 +153,26 @@ def scenario(browser):
     expect(login_form.get_by_role("alert")).to_have_text("Could not reach the server. Please try again.")
     page.unroute(endpoint)
     login(page, owner_email)
+    session = next(cookie for cookie in owner.cookies() if cookie["name"] == "session_token")
+    assert session["httpOnly"] and session["sameSite"] == "Lax"
+    private_response = owner.request.get(API + "/auth/me")
+    assert private_response.ok and "no-store" in private_response.headers["cache-control"]
+    assert owner.request.post(
+        API + "/organizations", data={"name": "Rejected origin"},
+        headers={"Origin": "https://outside.invalid"},
+    ).status == 403
+
+    avatar_png = b64decode(
+        "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAFElEQVR4nGN0k6tggAEmBiSAmwMAK8oA5HbbiCMAAAAASUVORK5CYII="
+    )
+    uploaded = owner.request.put(API + "/users/me/avatar", multipart={
+        "file": {"name": "avatar.png", "mimeType": "image/png", "buffer": avatar_png},
+    })
+    assert uploaded.ok
+    avatar = owner.request.get(FRONTEND + "/api/avatar?v=uploaded")
+    assert avatar.ok and avatar.headers["content-type"] == "image/jpeg"
+    assert avatar.headers["etag"] == "uploaded"
+    assert avatar.body().startswith(b"\xff\xd8")
     create_organization(page, "Aurora Studio")
     company = create_client(page, "Northstar Logistics")
     create_client(page, "Atlas Supply")
@@ -173,6 +195,8 @@ def scenario(browser):
     })
     assert archive_candidate.ok
     assert owner.request.patch(API + f"/orders/{archive_candidate.json()['id']}", data={"is_archived": True}).ok
+    archived_orders = owner.request.get(API + "/orders?archived=true").json()
+    assert [order["id"] for order in archived_orders] == [archive_candidate.json()["id"]]
     for sample in (
         {"title": "Verify implementation brief", "status": "In Progress", "assignee_id": owner_id,
          "due_date": str(datetime.now(UTC).date() - timedelta(days=1))},

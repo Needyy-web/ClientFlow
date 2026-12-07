@@ -1,19 +1,27 @@
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD, PHASE_PRODUCTION_SERVER } from "next/constants";
 
+function httpApiUrl(value: string): URL {
+  try {
+    const url = new URL(value);
+    if (["http:", "https:"].includes(url.protocol) &&
+        !url.username && !url.password && !url.search && !url.hash) {
+      return url;
+    }
+  } catch {
+    // Keep invalid input (which could include credentials) out of build logs.
+  }
+  throw new Error("Use HTTP(S) API URLs without credentials, query strings or fragments.");
+}
+
 function checkProductionApiUrls() {
   const serverUrl = process.env.API_BASE_URL;
   const publicUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
   if (!serverUrl || !publicUrl) {
     throw new Error("Set API_BASE_URL and NEXT_PUBLIC_API_BASE_URL before building or serving ClientFlow.");
   }
-  const validHttp = (value: string) => {
-    const url = new URL(value);
-    return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password && !url.search && !url.hash;
-  };
-  if (!validHttp(serverUrl) || (publicUrl !== "/api" && !validHttp(publicUrl))) {
-    throw new Error("Use HTTP(S) API URLs without credentials, query strings or fragments, or /api for the public URL.");
-  }
+  httpApiUrl(serverUrl);
+  if (publicUrl !== "/api") httpApiUrl(publicUrl);
 }
 
 const securityHeaders = [
@@ -65,6 +73,18 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async rewrites() {
+    if (process.env.NEXT_PUBLIC_API_BASE_URL !== "/api") return [];
+
+    const serverUrl = process.env.API_BASE_URL;
+    if (!serverUrl) throw new Error("Set API_BASE_URL to use same-origin API routing.");
+
+    const destination = httpApiUrl(serverUrl).href.replace(/\/+$/, "");
+    return {
+      // Resolve local handlers, including /api/avatar, before proxying.
+      fallback: [{ source: "/api/:path*", destination: `${destination}/:path*` }],
+    };
   },
   async headers() {
     const privateHeaders = [
