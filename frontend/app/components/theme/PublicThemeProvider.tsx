@@ -1,7 +1,9 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
+
+import { persistPreferenceCookie } from "@/lib/browser-cookies";
 
 import {
   PUBLIC_THEME_COOKIE,
@@ -28,18 +30,9 @@ export default function PublicThemeProvider({
 }: PublicThemeProviderProps) {
   const [theme, setThemeState] = useState<PublicTheme>(initialTheme);
 
-  // Public pages never share the account theme. A dashboard navigation can
-  // leave `theme-dark` on <html>, so remove it before the public wrapper takes
-  // over and keep native controls in sync.
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.remove("theme-dark");
-    root.style.colorScheme = theme;
-  }, [theme]);
-
   function setTheme(nextTheme: PublicTheme) {
     setThemeState(nextTheme);
-    document.cookie = `${PUBLIC_THEME_COOKIE}=${nextTheme}; path=/; max-age=${PUBLIC_THEME_MAX_AGE}; samesite=lax`;
+    persistPreferenceCookie(PUBLIC_THEME_COOKIE, nextTheme, PUBLIC_THEME_MAX_AGE);
     try {
       window.localStorage.setItem(PUBLIC_THEME_STORAGE_KEY, nextTheme);
     } catch {

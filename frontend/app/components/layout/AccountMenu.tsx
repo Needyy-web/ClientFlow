@@ -103,7 +103,7 @@ export default function AccountMenu({ user }: AccountMenuProps) {
           <div className="flex items-center justify-between gap-4">
             <dt className="text-slate-500 dark:text-slate-400">{t("settings.registeredAt")}</dt>
             <dd className="font-medium text-slate-900 dark:text-slate-100">
-              {formatDate(user.created_at)}
+              {formatDate(user.created_at, user.date_format)}
             </dd>
           </div>
         </dl>

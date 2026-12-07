@@ -32,3 +32,7 @@ export function setOrderArchived(
 ): Promise<OrderMutationResponse | undefined> {
   return updateOrder(orderId, { is_archived: isArchived });
 }
+
+export function deleteOrder(orderId: number) {
+  return clientRequest<OrderMutationResponse>(API_ROUTES.order(orderId), { method: "DELETE" });
+}

@@ -5,6 +5,7 @@ export type SettingsUser = {
   id: number;
   name: string;
   email: string;
+  pending_email: string | null;
   role: "Owner" | "Admin" | "Employee" | null;
   organization_id: number | null;
   email_verified_at: string | null;
@@ -18,6 +19,7 @@ export type SettingsOrganization = {
   name: string;
   created_at: string;
   deletion_requested_at: string | null;
+  owner: { id: number; name: string } | null;
 };
 
 export type SettingsCounts = {

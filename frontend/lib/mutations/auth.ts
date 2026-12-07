@@ -1,3 +1,5 @@
+import type { Language } from "@/lib/i18n";
+
 import { API_ROUTES } from "../api/endpoints";
 import { clientRequest } from "../api/client";
 
@@ -20,6 +22,7 @@ type MessageResponse = {
 };
 
 export type RegisterPayload = {
+  language?: Language;
   name: string;
   email: string;
   password: string;
@@ -60,12 +63,13 @@ export function resendVerification(
 
 export function confirmRegistration(
   token: string,
+  password: string,
 ): Promise<{ message: string; user_id: number } | undefined> {
   return clientRequest<{ message: string; user_id: number }>(
     API_ROUTES.auth.registerConfirm,
     {
       method: "POST",
-      body: { token },
+      body: { token, password },
     },
   );
 }

@@ -55,16 +55,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4 dark:bg-slate-950">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl"
+        className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl dark:bg-slate-900"
       >
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-semibold text-slate-900">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
             {t("auth.loginTitle")}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {t("auth.loginSubtitle")}
           </p>
         </div>
@@ -102,15 +102,15 @@ export default function LoginPage() {
         <div className="mb-6 text-right">
           <Link
             href={ROUTES.forgotPassword}
-            className="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             {t("auth.forgotPassword")}
           </Link>
         </div>
 
-        {errorStatus === 403 ? (
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
-            <p className="text-sm text-amber-800">
+        {errorStatus === 403 && error === t("auth.emailNotVerified") ? (
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 dark:border-amber-800 dark:bg-amber-950/60">
+            <p className="text-sm text-amber-800 dark:text-amber-200">
               {t("auth.emailNotVerified")}
             </p>
             <button
@@ -122,7 +122,7 @@ export default function LoginPage() {
               {resend.isPending ? t("common.loading") : t("auth.resend")}
             </button>
             {resendMessage ? (
-              <p className="mt-2 text-xs text-emerald-700">{resendMessage}</p>
+              <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-400">{resendMessage}</p>
             ) : null}
             <FormError message={resend.error} />
           </div>
@@ -138,11 +138,11 @@ export default function LoginPage() {
           {isPending ? t("common.loading") : t("auth.loginButton")}
         </button>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t("auth.noAccount")}{" "}
           <Link
             href={ROUTES.register}
-            className="font-medium text-indigo-600 hover:text-indigo-700"
+            className="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             {t("auth.goRegister")}
           </Link>

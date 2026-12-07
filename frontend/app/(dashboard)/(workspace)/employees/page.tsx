@@ -5,10 +5,12 @@ import PageContainer from "@/app/components/layout/PageContainer";
 import PageHeader from "@/app/components/layout/PageHeader";
 import { getCurrentUser } from "@/lib/data/auth";
 import { getInvitations } from "@/lib/data/invitations";
+import { getDictionary } from "@/lib/i18n";
 import { getUsers } from "@/lib/data/users";
 
 export default async function EmployeesPage() {
   const currentUser = await getCurrentUser();
+  const labels = getDictionary(currentUser.language);
   const canManage =
     currentUser.role === "Owner" || currentUser.role === "Admin";
 
@@ -20,16 +22,17 @@ export default async function EmployeesPage() {
   return (
     <PageContainer>
       <PageHeader
-        title="Сотрудники"
-        description="Управление сотрудниками организации"
-        actions={canManage ? <InviteEmployeeButton /> : null}
+        title={labels["nav.employees"]}
+        description={labels["employee.description"]}
+        actions={canManage ? <InviteEmployeeButton dateFormat={currentUser.date_format} /> : null}
       />
       <UsersTable
         users={users}
         currentUserId={currentUser.id}
         currentUserRole={currentUser.role}
+        dateFormat={currentUser.date_format}
       />
-      {canManage ? <InvitationsPanel invitations={invitations} /> : null}
+      {canManage ? <InvitationsPanel invitations={invitations} dateFormat={currentUser.date_format} /> : null}
     </PageContainer>
   );
 }

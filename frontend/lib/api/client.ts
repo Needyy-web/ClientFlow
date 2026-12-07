@@ -17,6 +17,8 @@ export async function clientUpload<T>(
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(25000),
     credentials: "include",
     body: formData,
   });
@@ -35,6 +37,8 @@ export async function clientRequest<T>(
   const response = await fetch(`${API_BASE_URL}${path}`, {
     method,
     cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(25000),
     credentials: "include",
     headers:
       body === undefined ? undefined : { "Content-Type": "application/json" },

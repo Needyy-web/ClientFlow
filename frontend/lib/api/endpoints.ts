@@ -38,9 +38,11 @@ export const API_ROUTES = {
   invitation: (invitationId: number) => `/invitations/${invitationId}`,
   invitationByToken: (token: string) =>
     `/invitations/${encodeURIComponent(token)}`,
+  invitationJoin: (token: string) => `/invitations/${encodeURIComponent(token)}/join`,
   invitationAccept: (token: string) =>
     `/invitations/${encodeURIComponent(token)}/accept`,
   clientCompanies: "/client_companies",
+  clientCompany: (id: number) => `/client_companies/${id}`,
   orders: "/orders",
   order: (orderId: number) => `/orders/${orderId}`,
   ordersList: (archived: boolean) => `/orders?archived=${archived}`,

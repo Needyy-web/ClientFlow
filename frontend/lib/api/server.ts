@@ -25,12 +25,15 @@ export async function serverRequestOptional<T>(path: string): Promise<T | null> 
     return null;
   }
 
+  // A stale cookie must not make public pages unavailable during an API outage.
   const response = await fetch(`${SERVER_API_BASE_URL}${path}`, {
     cache: "no-store",
-    headers: {
-      Cookie: `${SESSION_COOKIE_NAME}=${sessionToken}`,
-    },
-  });
+    signal: AbortSignal.timeout(5000),
+    redirect: "error",
+    headers: { Cookie: `${SESSION_COOKIE_NAME}=${sessionToken}` },
+  }).catch(() => null);
+
+  if (response === null || response.status >= 500) return null;
 
   if (response.status === 401) {
     return null;
@@ -61,6 +64,8 @@ export async function serverRequest<T>(
   const response = await fetch(`${SERVER_API_BASE_URL}${path}`, {
     method,
     cache: "no-store",
+    redirect: "error",
+    signal: AbortSignal.timeout(10000),
     headers: {
       Cookie: `${SESSION_COOKIE_NAME}=${sessionToken}`,
       ...(body === undefined ? {} : { "Content-Type": "application/json" }),

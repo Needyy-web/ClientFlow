@@ -1,60 +1,42 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import type { FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useI18n } from "@/app/components/i18n/I18nProvider";
-import { buttonSecondaryClass } from "@/app/config/ui";
+import FormError from "@/app/components/ui/FormError";
+import { buttonPrimaryClass, formLabelClass, inputClass } from "@/app/config/ui";
+import { useApiAction } from "@/app/hooks/use-api-action";
 import { ROUTES } from "@/lib/constants";
 import { confirmRegistration } from "@/lib/mutations/auth";
 
 export default function VerifyEmailPage({ token }: { token: string }) {
   const { t } = useI18n();
   const router = useRouter();
-  const started = useRef(false);
-  const [status, setStatus] = useState<"pending" | "success" | "error">(
-    "pending",
-  );
+  const { execute, isPending, error, errorStatus } = useApiAction();
 
-  useEffect(() => {
-    if (started.current) {
-      return;
-    }
-    started.current = true;
-
-    confirmRegistration(token)
-      .then(() => {
-        setStatus("success");
-        router.replace(ROUTES.dashboard);
-        router.refresh();
-      })
-      .catch(() => setStatus("error"));
-  }, [router, token]);
+  function verify(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const password = String(new FormData(event.currentTarget).get("password"));
+    void execute(() => confirmRegistration(token, password), {
+      refresh: false,
+      onSuccess: () => { router.replace(ROUTES.dashboard); router.refresh(); },
+    });
+  }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-      <div className="w-full max-w-md rounded-xl bg-white p-8 text-center shadow-xl">
-        <h1 className="text-2xl font-semibold text-slate-900">
-          {t("auth.verifyTitle")}
-        </h1>
-        <p className="mt-3 text-sm text-slate-500">
-          {status === "pending"
-            ? t("auth.verifyPending")
-            : status === "success"
-              ? t("auth.verifySuccess")
-              : t("auth.verifyFailed")}
-        </p>
-
-        {status === "error" ? (
-          <Link
-            href={ROUTES.login}
-            className={`${buttonSecondaryClass} mt-6`}
-          >
-            {t("auth.goLogin")}
-          </Link>
-        ) : null}
-      </div>
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4 dark:bg-slate-950">
+      <form onSubmit={verify} className="w-full max-w-md space-y-4 rounded-xl bg-white p-8 shadow-xl dark:bg-slate-900">
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">{t("auth.verifyTitle")}</h1>
+        <p className="text-sm text-slate-600 dark:text-slate-400">{t("auth.verifyPasswordHint")}</p>
+        <label className={`grid gap-1.5 ${formLabelClass}`}>{t("auth.password")}
+          <input name="password" type="password" autoComplete="current-password" className={inputClass} maxLength={128} required />
+        </label>
+        <FormError message={errorStatus === 400 ? t("auth.verifyInvalid") : error} />
+        <button className={buttonPrimaryClass} type="submit" disabled={isPending}>{t(isPending ? "auth.verifyPending" : "common.confirm")}</button>
+        <Link href={ROUTES.register} className="ml-3 text-sm font-medium text-indigo-700 dark:text-indigo-300">{t("auth.goRegister")}</Link>
+      </form>
     </div>
   );
 }

@@ -1,4 +1,20 @@
 import type { NextConfig } from "next";
+import { PHASE_PRODUCTION_BUILD, PHASE_PRODUCTION_SERVER } from "next/constants";
+
+function checkProductionApiUrls() {
+  const serverUrl = process.env.API_BASE_URL;
+  const publicUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
+  if (!serverUrl || !publicUrl) {
+    throw new Error("Set API_BASE_URL and NEXT_PUBLIC_API_BASE_URL before building or serving ClientFlow.");
+  }
+  const validHttp = (value: string) => {
+    const url = new URL(value);
+    return ["http:", "https:"].includes(url.protocol) && !url.username && !url.password && !url.search && !url.hash;
+  };
+  if (!validHttp(serverUrl) || (publicUrl !== "/api" && !validHttp(publicUrl))) {
+    throw new Error("Use HTTP(S) API URLs without credentials, query strings or fragments, or /api for the public URL.");
+  }
+}
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -27,6 +43,8 @@ const privateRoutes = [
   "/employees",
   "/archive",
   "/settings",
+  "/notifications",
+  "/organizations",
 ];
 
 const nextConfig: NextConfig = {
@@ -59,11 +77,10 @@ const nextConfig: NextConfig = {
           headers: [{ key: "Cache-Control", value: "private, no-store" }],
         },
       ]),
-      {
-        // The token is part of this URL; never cache the response.
-        source: "/register/:path*",
+      ...["register", "verify-email", "confirm-email", "reset-password"].map((route) => ({
+        source: `/${route}/:token`,
         headers: [{ key: "Cache-Control", value: "private, no-store" }],
-      },
+      })),
     ];
 
     return [
@@ -76,4 +93,7 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default function config(phase: string): NextConfig {
+  if (phase === PHASE_PRODUCTION_BUILD || phase === PHASE_PRODUCTION_SERVER) checkProductionApiUrls();
+  return nextConfig;
+}

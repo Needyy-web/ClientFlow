@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 
 import { useI18n } from "@/app/components/i18n/I18nProvider";
+import { persistPreferenceCookie } from "@/lib/browser-cookies";
 import { LANGUAGE_COOKIE } from "@/lib/constants";
 import type { Language } from "@/lib/i18n";
 
@@ -17,8 +18,7 @@ export default function PublicLanguageSwitcher() {
       return;
     }
 
-    document.cookie = `${LANGUAGE_COOKIE}=${nextLanguage}; path=/; max-age=${MAX_AGE}; samesite=lax`;
-    document.documentElement.lang = nextLanguage;
+    persistPreferenceCookie(LANGUAGE_COOKIE, nextLanguage, MAX_AGE);
     router.refresh();
   }
 

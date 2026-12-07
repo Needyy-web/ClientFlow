@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useState } from "react";
 import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import { getErrorMessage } from "@/lib/api/errors";
 import {
   updatePreferences,
@@ -29,6 +30,7 @@ export default function ThemeProvider({
   children,
 }: ThemeProviderProps) {
   const router = useRouter();
+  const { language } = useI18n();
   const [theme, setThemeState] = useState<Theme>(initialTheme);
   const [syncedTheme, setSyncedTheme] = useState<Theme>(initialTheme);
   const [isPending, setIsPending] = useState(false);
@@ -41,13 +43,6 @@ export default function ThemeProvider({
     setSyncedTheme(initialTheme);
     setThemeState(initialTheme);
   }
-
-  // The wrapper below applies the theme during server rendering (no flash).
-  // Only `color-scheme` goes on the root: a root `theme-dark` class would leak
-  // into public pages after navigation and fight their own saved theme.
-  useEffect(() => {
-    document.documentElement.style.colorScheme = theme;
-  }, [theme]);
 
   async function setTheme(nextTheme: Theme) {
     if (nextTheme === theme || isPending) {
@@ -64,7 +59,7 @@ export default function ThemeProvider({
       router.refresh();
     } catch (cause) {
       setThemeState(previousTheme);
-      setError(getErrorMessage(cause));
+      setError(getErrorMessage(cause, language));
     } finally {
       setIsPending(false);
     }

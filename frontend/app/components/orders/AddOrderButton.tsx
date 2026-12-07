@@ -1,10 +1,12 @@
-﻿"use client";
+"use client";
 
-import { useRef } from "react";
+import Link from "next/link";
+import { ROUTES } from "@/lib/constants";
+import { useId, useRef } from "react";
 import type { FormEvent } from "react";
 
 import FormError from "@/app/components/ui/FormError";
-import { orderLabels, statusConfig } from "@/app/config/order-status";
+import { statusConfig } from "@/app/config/order-status";
 import {
   buttonPrimaryClass,
   buttonSecondaryClass,
@@ -13,6 +15,7 @@ import {
   inputClass,
   textareaClass,
 } from "@/app/config/ui";
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import {
   formString,
@@ -33,15 +36,18 @@ type OrderProps = {
 export default function AddOrderButton({
   users,
   clients,
-  label = "+ Добавить заказ",
+  label,
 }: OrderProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogId = useId();
+  const { t } = useI18n();
   const { execute, isPending, error, clearError } = useApiAction();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const payload = {
       title: formString(formData, "title"),
       description: optionalFormString(formData, "description"),
@@ -52,8 +58,12 @@ export default function AddOrderButton({
     };
 
     await execute(() => createOrder(payload), {
-      onSuccess: () => dialogRef.current?.close(),
+      onSuccess: () => { dialogRef.current?.close(); form.reset(); },
     });
+  }
+
+  if (clients.length === 0) {
+    return <Link href={ROUTES.clients} className={buttonSecondaryClass}>{t("client.add")}</Link>;
   }
 
   return (
@@ -67,22 +77,21 @@ export default function AddOrderButton({
         className={buttonPrimaryClass}
         type="button"
       >
-        {label}
+        {label ?? t("dashboard.newOrder")}
       </button>
-      <dialog ref={dialogRef} className={dialogClass}>
+      <dialog ref={dialogRef} className={dialogClass} aria-labelledby={`${dialogId}-title`}>
         <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-            Добавить заказ
+          <h2 id={`${dialogId}-title`} className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+            {t("dashboard.newOrder")}
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Введите данные заказа</p>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="title" className={formLabelClass}>
-              Название заказа
+            <label htmlFor={`${dialogId}-title`} className={formLabelClass}>
+              {t("order.title")}
             </label>
             <input
-              id="title"
+              id={`${dialogId}-title`}
               type="text"
               name="title"
               className={inputClass}
@@ -90,33 +99,33 @@ export default function AddOrderButton({
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="description" className={formLabelClass}>
-              Описание
+            <label htmlFor={`${dialogId}-description`} className={formLabelClass}>
+              {t("order.description")}
             </label>
             <textarea
-              id="description"
+              id={`${dialogId}-description`}
               name="description"
               className={textareaClass}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="status" className={formLabelClass}>
-              Статус
+            <label htmlFor={`${dialogId}-status`} className={formLabelClass}>
+              {t("order.status")}
             </label>
-            <select id="status" name="status" className={inputClass}>
-              {Object.entries(statusConfig).map(([key, value]) => (
+            <select id={`${dialogId}-status`} name="status" className={inputClass}>
+              {Object.keys(statusConfig).map((key) => (
                 <option key={key} value={key}>
-                  {value.label}
+                  {t(`order.status.${key as OrderStatus}`)}
                 </option>
               ))}
             </select>
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="assignee_id" className={formLabelClass}>
-              Имя исполнителя
+            <label htmlFor={`${dialogId}-assignee_id`} className={formLabelClass}>
+              {t("order.assignee")}
             </label>
-            <select id="assignee_id" name="assignee_id" className={inputClass}>
-              <option value="">{orderLabels.unassigned}</option>
+            <select id={`${dialogId}-assignee_id`} name="assignee_id" className={inputClass}>
+              <option value="">{t("order.unassigned")}</option>
               {users.map((user) => (
                 <option key={user.id} value={user.id}>
                   {user.name}
@@ -125,11 +134,11 @@ export default function AddOrderButton({
             </select>
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="client_company_id" className={formLabelClass}>
-              Название компании-клиента
+            <label htmlFor={`${dialogId}-client_company_id`} className={formLabelClass}>
+              {t("order.company")}
             </label>
             <select
-              id="client_company_id"
+              id={`${dialogId}-client_company_id`}
               name="client_company_id"
               required
               className={inputClass}
@@ -143,11 +152,11 @@ export default function AddOrderButton({
             </select>
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="deadline" className={formLabelClass}>
-              Дедлайн
+            <label htmlFor={`${dialogId}-deadline`} className={formLabelClass}>
+              {t("order.dueDate")}
             </label>
             <input
-              id="deadline"
+              id={`${dialogId}-deadline`}
               type="date"
               name="deadline"
               className={inputClass}
@@ -160,14 +169,14 @@ export default function AddOrderButton({
               onClick={() => dialogRef.current?.close()}
               className={buttonSecondaryClass}
             >
-              Отмена
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
               className={buttonPrimaryClass}
               disabled={isPending}
             >
-              {isPending ? "Сохранение..." : "Создать заказ"}
+              {t(isPending ? "common.saving" : "common.save")}
             </button>
           </div>
         </form>

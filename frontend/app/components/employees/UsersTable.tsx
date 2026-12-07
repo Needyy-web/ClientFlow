@@ -1,3 +1,8 @@
+"use client";
+
+import { useI18n } from "@/app/components/i18n/I18nProvider";
+import { formatDate } from "@/lib/format";
+import type { DateFormat } from "@/lib/mutations/preferences";
 import DeleteUserButton from "@/app/components/employees/DeleteUserButton";
 import UserRoleSelect from "@/app/components/employees/UserRoleSelect";
 import { userRoleConfig } from "@/app/config/user-role";
@@ -12,17 +17,19 @@ type UsersTableProps = {
   users: User[];
   currentUserId: number;
   currentUserRole: User["role"];
+  dateFormat?: DateFormat;
 };
 
 export default function UsersTable({
   users,
   currentUserId,
   currentUserRole,
+  dateFormat,
 }: UsersTableProps) {
+  const { t } = useI18n();
   const canManage = currentUserRole !== "Employee";
-  const tableHeaders = canManage
-    ? ["Имя", "Email", "Роль", "Действия"]
-    : ["Имя", "Email", "Роль"];
+  const tableHeaders = [t("common.name"), t("common.email"), t("settings.role"), t("settings.memberSince")];
+  if (canManage) tableHeaders.push(t("common.actions"));
 
   return (
     <div className={tableWrapperClass}>
@@ -60,7 +67,7 @@ export default function UsersTable({
                       </span>
                       {user.id === currentUserId ? (
                         <span className="ml-2 text-xs text-slate-400 dark:text-slate-500">
-                          вы
+                          {t("employee.you")}
                         </span>
                       ) : null}
                     </td>
@@ -77,10 +84,11 @@ export default function UsersTable({
                         <span
                           className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap ${userRoleConfig[role].className}`}
                         >
-                          {userRoleConfig[role].label}
+                          {t(`role.${role}`)}
                         </span>
                       )}
                     </td>
+                    <td className={tableCellClass}>{user.organization_joined_at ? formatDate(user.organization_joined_at, dateFormat) : "—"}</td>
                     {canManage ? (
                       <td className={tableCellClass}>
                         {canDelete ? (
@@ -102,7 +110,7 @@ export default function UsersTable({
                   colSpan={tableHeaders.length}
                   className="p-8 text-center text-sm text-slate-500 dark:text-slate-400"
                 >
-                  Сотрудников пока нет
+                  {t("employee.empty")}
                 </td>
               </tr>
             )}

@@ -8,11 +8,12 @@ export const ROUTES = {
   orders: "/orders",
   archive: "/archive",
   employees: "/employees",
+  notifications: "/notifications",
   settings: "/settings",
-  settingsProfile: "/settings/profile",
-  settingsSecurity: "/settings/security",
-  settingsAppearance: "/settings/appearance",
-  settingsOrganization: "/settings/organization",
+  settingsProfile: "/settings",
+  settingsSecurity: "/settings#security",
+  settingsAppearance: "/settings#appearance",
+  settingsOrganization: "/settings#organization",
   register: "/register",
   organizationNew: "/organizations/new",
   forgotPassword: "/forgot-password",
@@ -37,5 +38,3 @@ export function confirmEmailPath(token: string): string {
 }
 
 export const LANGUAGE_COOKIE = "language";
-
-export const DATE_LOCALE = "ru-RU";

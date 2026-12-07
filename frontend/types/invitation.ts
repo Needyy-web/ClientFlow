@@ -28,4 +28,5 @@ export type InvitationCreateInput = {
 export type InvitationAcceptInput = {
   name: string;
   password: string;
+  language?: "en" | "ru";
 };
