@@ -27,20 +27,20 @@ def main():
             page.get_by_role("button", name="Try the demo").first.click()
             page.wait_for_url("**/dashboard")
             expect(page.get_by_role("heading", name="ClientFlow Demo")).to_be_visible()
-            expect(page.get_by_text("The demo workspace is read-only.")).to_be_visible()
-            expect(page.get_by_role("button", name="New order")).to_have_count(0)
+            expect(page.get_by_role("status")).to_have_text("Данные демонстрационной организации доступны для просмотра.")
+            expect(page.get_by_role("button", name="Новый заказ")).to_have_count(0)
             assert context.request.get(API + "/auth/me").json()["email"] == "demo@example.com"
 
             page.goto(FRONTEND + "/orders")
-            expect(page.get_by_role("button", name="New order")).to_have_count(0)
-            expect(page.get_by_role("columnheader", name="Actions")).to_have_count(0)
+            expect(page.get_by_role("button", name="Новый заказ")).to_have_count(0)
+            expect(page.get_by_role("columnheader", name="Действия")).to_have_count(0)
             assert context.request.post(API + "/orders", data={}).status == 403
 
             page.goto(FRONTEND + "/settings")
             expect(page.locator("form")).to_have_count(0)
             assert context.request.delete(API + "/users/me", data={}).status == 403
 
-            page.get_by_role("button", name="Log out", exact=True).click()
+            page.get_by_role("button", name="Выйти", exact=True).click()
             page.wait_for_url(FRONTEND + "/")
             assert context.request.get(API + "/auth/me").status == 401
         finally:
