@@ -148,7 +148,7 @@ def scenario(browser):
     login_form.locator("[name=email]").fill(owner_email)
     login_form.locator("[name=password]").fill(PASSWORD)
     submit(login_form)
-    expect(page.get_by_role("alert")).to_have_text("Could not reach the server. Please try again.")
+    expect(login_form.get_by_role("alert")).to_have_text("Could not reach the server. Please try again.")
     page.unroute(endpoint)
     login(page, owner_email)
     create_organization(page, "Aurora Studio")
