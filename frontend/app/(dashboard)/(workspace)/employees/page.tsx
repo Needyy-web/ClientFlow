@@ -5,6 +5,7 @@ import PageContainer from "@/app/components/layout/PageContainer";
 import PageHeader from "@/app/components/layout/PageHeader";
 import { getCurrentUser } from "@/lib/data/auth";
 import { getInvitations } from "@/lib/data/invitations";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getDictionary } from "@/lib/i18n";
 import { getUsers } from "@/lib/data/users";
 
@@ -12,7 +13,7 @@ export default async function EmployeesPage() {
   const currentUser = await getCurrentUser();
   const labels = getDictionary(currentUser.language);
   const canManage =
-    currentUser.role === "Owner" || currentUser.role === "Admin";
+    !isDemoMode() && (currentUser.role === "Owner" || currentUser.role === "Admin");
 
   const [users, invitations] = await Promise.all([
     getUsers(),

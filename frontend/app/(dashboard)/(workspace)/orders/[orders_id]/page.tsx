@@ -6,6 +6,7 @@ import PageContainer from "@/app/components/layout/PageContainer";
 import ArchiveOrderButton from "@/app/components/orders/ArchiveOrderButton";
 import DeleteOrderButton from "@/app/components/orders/DeleteOrderButton";
 import { getCurrentUser } from "@/lib/data/auth";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getDictionary, translate } from "@/lib/i18n";
 import EditOrderButton from "@/app/components/orders/EditOrderButton";
 import { statusConfig } from "@/app/config/order-status";
@@ -27,7 +28,8 @@ export default async function OrdersById({
 
   const [order, user] = await Promise.all([getOrderById(orderId), getCurrentUser()]);
   const labels = getDictionary(user.language);
-  const formData = order.is_archived ? null : await getOrderFormData();
+  const demoMode = isDemoMode();
+  const formData = demoMode || order.is_archived ? null : await getOrderFormData();
   const backHref = order.is_archived ? ROUTES.archive : ROUTES.orders;
   const backLabel = labels[order.is_archived ? "nav.archive" : "dashboard.openOrders"];
 
@@ -66,13 +68,13 @@ export default async function OrdersById({
               </time>
             </div>
           </div>
-          {formData ? (
+          {!demoMode && (formData ? (
             <EditOrderButton
               order={order}
               clients={formData.clients}
               users={formData.users}
             />
-          ) : <div className="flex flex-wrap gap-2"><ArchiveOrderButton orderId={order.id} isArchived />{(user.role === "Owner" || user.role === "Admin") && <DeleteOrderButton orderId={order.id} returnToArchive />}</div>}
+          ) : <div className="flex flex-wrap gap-2"><ArchiveOrderButton orderId={order.id} isArchived />{(user.role === "Owner" || user.role === "Admin") && <DeleteOrderButton orderId={order.id} returnToArchive />}</div>)}
         </div>
       </header>
       <div className="grid gap-4 lg:grid-cols-[2fr_1fr]">

@@ -10,6 +10,7 @@ import {
   UserPlus,
 } from "lucide-react";
 
+import DemoLoginButton from "@/app/components/auth/DemoLoginButton";
 import I18nProvider from "@/app/components/i18n/I18nProvider";
 import PublicLanguageSwitcher from "@/app/components/i18n/PublicLanguageSwitcher";
 import LandingPreview from "@/app/components/landing/LandingPreview";
@@ -17,6 +18,7 @@ import PublicThemeProvider from "@/app/components/theme/PublicThemeProvider";
 import PublicThemeToggle from "@/app/components/theme/PublicThemeToggle";
 import { buttonPrimaryClass } from "@/app/config/ui";
 import { statusConfig } from "@/app/config/order-status";
+import { isDemoMode } from "@/lib/demo-mode";
 import { ROUTES } from "@/lib/constants";
 import { getCurrentUserOptional } from "@/lib/data/auth";
 import { getDictionary, translate } from "@/lib/i18n";
@@ -26,6 +28,7 @@ import { getPublicTheme } from "@/lib/theme/server";
 export const instant = false;
 
 export default async function LandingPage() {
+  const demoMode = isDemoMode();
   const user = await getCurrentUserOptional();
   if (user) {
     redirect(ROUTES.dashboard);
@@ -155,9 +158,9 @@ export default async function LandingPage() {
               >
                 {t("landing.ctaSecondary")}
               </Link>
-              <Link href={ROUTES.register} className={buttonPrimaryClass}>
+              {demoMode ? <DemoLoginButton /> : <Link href={ROUTES.register} className={buttonPrimaryClass}>
                 {t("landing.ctaPrimary")}
-              </Link>
+              </Link>}
             </div>
           </div>
         </header>
@@ -175,10 +178,10 @@ export default async function LandingPage() {
                 {t("landing.subtitle")}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <Link href={ROUTES.register} className={buttonPrimaryClass}>
+                {demoMode ? <DemoLoginButton /> : <Link href={ROUTES.register} className={buttonPrimaryClass}>
                   {t("landing.ctaPrimary")}
                   <ArrowRight size={16} />
-                </Link>
+                </Link>}
                 <Link
                   href={ROUTES.login}
                   className="text-sm font-medium text-slate-600 underline-offset-4 transition-colors hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-100"
@@ -187,7 +190,7 @@ export default async function LandingPage() {
                 </Link>
               </div>
               <p className="mt-5 max-w-md text-xs leading-5 text-slate-500 dark:text-slate-400">
-                {t("landing.note")}
+                {t(demoMode ? "auth.demoReadOnly" : "landing.note")}
               </p>
             </div>
 
@@ -320,10 +323,10 @@ export default async function LandingPage() {
               {t("landing.finalText")}
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
-              <Link href={ROUTES.register} className={buttonPrimaryClass}>
+              {demoMode ? <DemoLoginButton /> : <Link href={ROUTES.register} className={buttonPrimaryClass}>
                 {t("landing.ctaPrimary")}
                 <ArrowRight size={16} />
-              </Link>
+              </Link>}
               <Link
                 href={ROUTES.login}
                 className="text-sm font-medium text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
@@ -377,12 +380,12 @@ export default async function LandingPage() {
                 >
                   {t("landing.ctaSecondary")}
                 </Link>
-                <Link
+                {!demoMode && <Link
                   href={ROUTES.register}
                   className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
                 >
                   {t("landing.ctaPrimary")}
-                </Link>
+                </Link>}
               </nav>
             </div>
 

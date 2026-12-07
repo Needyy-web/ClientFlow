@@ -14,6 +14,7 @@ import { ROUTES } from "@/lib/constants";
 import { getCurrentUser } from "@/lib/data/auth";
 import { getSettings } from "@/lib/data/settings";
 import { formatDate } from "@/lib/format";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getDictionary, translate, type TranslationKey } from "@/lib/i18n";
 
 export const instant = false;
@@ -28,8 +29,9 @@ export default async function SettingsPage() {
   const dictionary = getDictionary(language);
   const t = (key: TranslationKey) => translate(dictionary, key);
 
+  const demoMode = isDemoMode();
   const { user, organization, counts } = settings;
-  const members = user.role === "Owner" && organization ? await getUsers() : [];
+  const members = !demoMode && user.role === "Owner" && organization ? await getUsers() : [];
   const roleLabel = user.role ? t(`role.${user.role}`) : t("role.none");
 
   return (
@@ -39,8 +41,8 @@ export default async function SettingsPage() {
         description={t("settings.description")}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-6">
+      <div className={demoMode ? "max-w-xl" : "grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]"}>
+        {!demoMode && <div className="space-y-6">
           <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               {t("settings.profile")}
@@ -120,7 +122,7 @@ export default async function SettingsPage() {
               </Link>
             </section>
           )}
-        </div>
+        </div>}
 
         <aside className="space-y-6">
           <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">

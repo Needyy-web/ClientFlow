@@ -12,14 +12,14 @@ import { markAllNotificationsRead, markNotificationRead } from "@/lib/mutations/
 import type { DateFormat } from "@/lib/mutations/preferences";
 import type { Notification } from "@/types/notification";
 
-export default function NotificationsList({ items, unread, format }: { items: Notification[]; unread: number; format?: DateFormat }) {
+export default function NotificationsList({ items, unread, format, readOnly = false }: { items: Notification[]; unread: number; format?: DateFormat; readOnly?: boolean }) {
   const { t } = useI18n();
   const { execute, isPending, error } = useApiAction();
 
   return <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
     <div className="flex flex-wrap items-center justify-between gap-3 p-4">
       <span className="text-sm text-slate-600 dark:text-slate-400">{t("notifications.unread", { count: unread })}</span>
-      <button className={buttonSecondaryClass} type="button" disabled={isPending || unread === 0} onClick={() => void execute(markAllNotificationsRead)}>{t("notifications.markAll")}</button>
+      {!readOnly && <button className={buttonSecondaryClass} type="button" disabled={isPending || unread === 0} onClick={() => void execute(markAllNotificationsRead)}>{t("notifications.markAll")}</button>}
       <FormError message={error} />
     </div>
     {items.length === 0 ? <p className="border-t border-slate-100 p-5 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">{t("notifications.empty")}</p> : (
@@ -32,7 +32,7 @@ export default function NotificationsList({ items, unread, format }: { items: No
           </div>
           <div className="flex flex-wrap gap-2">
             {item.order_id && <Link className={buttonSecondaryClass} href={`${ROUTES.orders}/${item.order_id}`}>{t("notifications.openOrder")}</Link>}
-            {!item.read_at && <button type="button" className={buttonSecondaryClass} disabled={isPending} onClick={() => void execute(() => markNotificationRead(item.id))}>{t("notifications.markRead")}</button>}
+            {!readOnly && !item.read_at && <button type="button" className={buttonSecondaryClass} disabled={isPending} onClick={() => void execute(() => markNotificationRead(item.id))}>{t("notifications.markRead")}</button>}
           </div>
         </li>)}
       </ul>

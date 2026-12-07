@@ -46,6 +46,12 @@ Next.js writes the rewrite destination at build time and inlines the public API 
 
 For local Docker Compose, `API_BASE_URL` can use the backend's Compose service name (for example, `http://backend:8000`). Leave the browser URL absolute (for example, `http://localhost:8000`) to keep a setup that already exposes the backend directly. Set it to `/api` if only the frontend port is published.
 
+### Public demo
+
+Set `DEMO_MODE=true` in the frontend build and runtime environment and on the backend. Keep `NEXT_PUBLIC_API_BASE_URL=/api`. After seeding the database, use the **Try the demo** button on the homepage or sign-in page. The frontend only needs the mode flag. Configure `DEMO_PASSWORD` on the backend.
+
+With a running, seeded demo deployment, run `E2E_FRONTEND_URL=http://127.0.0.1:3000 python e2e/demo.py` to verify quick sign-in, protected settings and read-only CRM data. [Backend deployment and seed instructions](https://github.com/Needyy-web/ClientFlow-server#public-demo-on-onreza)
+
 ## Known limits
 
 - Order and company lists filter and page results in the browser. Large tenants may need server-side pagination.

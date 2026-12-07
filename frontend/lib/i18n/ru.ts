@@ -155,6 +155,8 @@ export const ru = {
   "role.Employee": "Сотрудник",
   "role.none": "Без организации",
 
+  "auth.tryDemo": "Попробовать демоверсию",
+  "auth.demoReadOnly": "Данные демонстрационной организации доступны для просмотра.",
   "auth.loginTitle": "Вход в ClientFlow",
   "auth.loginSubtitle": "Войдите в рабочее пространство организации",
   "auth.loginButton": "Войти",

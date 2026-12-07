@@ -7,6 +7,7 @@ import ThemeProvider from "@/app/components/theme/ThemeProvider";
 import { getUnreadNotifications } from "@/lib/data/notifications";
 import { getCurrentUser } from "@/lib/data/auth";
 import { formatDate } from "@/lib/format";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getDictionary, translate } from "@/lib/i18n";
 
 export const instant = false;
@@ -32,6 +33,7 @@ export default async function DashboardLayout({
           <Sidebar user={user} />
           <div className="flex min-w-0 flex-1 flex-col gap-4">
             <Header user={user} unread={unread} />
+            {isDemoMode() && <p role="status" className="rounded-lg bg-slate-200 px-4 py-3 text-sm text-slate-900 dark:bg-slate-800 dark:text-slate-100">{labels["auth.demoReadOnly"]}</p>}
             {deletionDate && <aside role="status" className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200">
               {translate(labels, "dashboard.deletionWarning", { date: formatDate(deletionDate, user.date_format) })}{" "}
               <Link href={ROUTES.settingsOrganization} className="font-medium underline">{labels["organization.settingsTitle"]}</Link>

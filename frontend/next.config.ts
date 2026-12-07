@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import { PHASE_PRODUCTION_BUILD, PHASE_PRODUCTION_SERVER } from "next/constants";
 
+import { isDemoMode } from "./lib/demo-mode";
+
 function httpApiUrl(value: string): URL {
   try {
     const url = new URL(value);
@@ -73,6 +75,16 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    if (!isDemoMode()) return [];
+    return [
+      "/register/:path*",
+      "/verify-email/:path*",
+      "/forgot-password",
+      "/reset-password/:path*",
+      "/confirm-email/:path*",
+    ].map((source) => ({ source, destination: "/login", permanent: false }));
   },
   async rewrites() {
     if (process.env.NEXT_PUBLIC_API_BASE_URL !== "/api") return [];

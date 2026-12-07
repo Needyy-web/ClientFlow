@@ -1,6 +1,7 @@
 export const API_ROUTES = {
   auth: {
     login: "/auth/login",
+    demoLogin: "/auth/demo-login",
     logout: "/auth/logout",
     me: "/auth/me",
     register: "/auth/register",

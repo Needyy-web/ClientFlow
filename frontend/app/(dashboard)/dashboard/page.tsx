@@ -11,6 +11,7 @@ import { getCurrentUser } from "@/lib/data/auth";
 import { getDashboardSummary, type DashboardOrder } from "@/lib/data/dashboard";
 import { getOrderFormData } from "@/lib/data/orders";
 import { formatDate } from "@/lib/format";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getDictionary, translate, type TranslationKey } from "@/lib/i18n";
 import type { DateFormat } from "@/lib/mutations/preferences";
 
@@ -63,6 +64,8 @@ export default async function DashboardPage() {
   const dictionary = getDictionary(user.language);
   const t = (key: TranslationKey, values?: Record<string, string>) => translate(dictionary, key, values);
 
+  const demoMode = isDemoMode();
+
   if (user.organization_id === null) {
     return <PageContainer>
       <PageHeader title={t("dashboard.greeting", { name: user.name })} />
@@ -78,7 +81,7 @@ export default async function DashboardPage() {
     </PageContainer>;
   }
 
-  const [summary, { users, clients }] = await Promise.all([getDashboardSummary(), getOrderFormData()]);
+  const [summary, { users, clients }] = await Promise.all([getDashboardSummary(), demoMode ? Promise.resolve({ users: [], clients: [] }) : getOrderFormData()]);
   const { counts, organization } = summary;
   const cards = [
     { label: t("dashboard.clients"), value: counts.clients, href: ROUTES.clients, icon: User },
@@ -93,7 +96,7 @@ export default async function DashboardPage() {
   return (
     <PageContainer>
       <PageHeader title={organization.name} description={t("dashboard.description")} actions={
-        <AddOrderButton users={users} clients={clients} label={t("dashboard.newOrder")} />
+        demoMode ? undefined : <AddOrderButton users={users} clients={clients} label={t("dashboard.newOrder")} />
       } />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {cards.map(({ label, value, href, icon: Icon }) => (

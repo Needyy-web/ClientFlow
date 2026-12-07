@@ -24,6 +24,7 @@ type OrdersTableProps = {
   initialOverdue?: boolean;
   initialOpen?: boolean;
   dateFormat?: DateFormat;
+  readOnly?: boolean;
 } & ({
   mode: "active";
   users: User[];
@@ -54,7 +55,8 @@ export default function OrdersTable(props: OrdersTableProps) {
     && [order.title, order.client_company_name, order.assignee_name].some((field) => field?.toLowerCase().includes(search)),
   );
   const pagination = useTablePagination(filtered);
-  const headers = [t("nav.orders"), t("order.status"), t("order.assignee"), t("order.company"), t("order.createdAt"), t("order.dueDate"), t("common.actions")];
+  const headers = [t("nav.orders"), t("order.status"), t("order.assignee"), t("order.company"), t("order.createdAt"), t("order.dueDate")];
+  if (!props.readOnly) headers.push(t("common.actions"));
 
   return (
     <div className={tableWrapperClass}>
@@ -84,11 +86,11 @@ export default function OrdersTable(props: OrdersTableProps) {
               <td className={tableCellClass}><Link className="hover:underline" href={`${ROUTES.clients}/${order.client_company_id}`}>{order.client_company_name}</Link></td>
               <td className={tableCellClass}>{formatDate(order.created_at, dateFormat)}</td>
               <td className={tableCellClass}>{order.due_date ? formatDate(order.due_date, dateFormat) : "—"}</td>
-              <td className={tableCellClass}><div className="flex flex-wrap items-start gap-2">
+              {!props.readOnly && <td className={tableCellClass}><div className="flex flex-wrap items-start gap-2">
                 {props.mode === "active" && <EditOrderButton order={order} clients={props.clients} users={props.users} />}
                 <ArchiveOrderButton orderId={order.id} isArchived={props.mode === "archived"} />
                 {props.mode === "archived" && props.canDelete && <DeleteOrderButton orderId={order.id} />}
-              </div></td>
+              </div></td>}
             </tr>)}
             {!filtered.length && <tr><td colSpan={headers.length} className="p-8 text-center text-sm text-slate-500 dark:text-slate-400">{t(orders.length ? "common.noMatches" : props.mode === "archived" ? "order.emptyArchive" : "dashboard.noOrders")}</td></tr>}
           </tbody>

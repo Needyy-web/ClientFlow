@@ -9,6 +9,7 @@ import { buttonSecondaryClass } from "@/app/config/ui";
 import { ROUTES } from "@/lib/constants";
 import { getCurrentUser } from "@/lib/data/auth";
 import { getClientCompany } from "@/lib/data/clients";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getDictionary } from "@/lib/i18n";
 
 export default async function ClientPage({ params }: { params: Promise<{ clientId: string }> }) {
@@ -27,7 +28,7 @@ export default async function ClientPage({ params }: { params: Promise<{ clientI
   return (
     <PageContainer>
       <Link className="mb-4 inline-block text-sm font-medium text-indigo-700 dark:text-indigo-300" href={ROUTES.clients}>{labels["nav.clients"]}</Link>
-      <PageHeader title={company.name} actions={<div className="flex flex-wrap gap-2"><AddClientButton key={JSON.stringify(company)} company={company} /><DeleteClientButton company={company} /></div>} />
+      <PageHeader title={company.name} actions={isDemoMode() ? undefined : <div className="flex flex-wrap gap-2"><AddClientButton key={JSON.stringify(company)} company={company} /><DeleteClientButton company={company} /></div>} />
       <dl className="grid gap-5 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-2 dark:border-slate-800 dark:bg-slate-900">
         {fields.map(([label, value]) => <div key={label} className="min-w-0">
           <dt className="text-sm text-slate-500 dark:text-slate-400">{label}</dt>

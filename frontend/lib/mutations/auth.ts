@@ -37,6 +37,10 @@ export function login(
   });
 }
 
+export function loginToDemo(): Promise<LoginResponse | undefined> {
+  return clientRequest<LoginResponse>(API_ROUTES.auth.demoLogin, { method: "POST" });
+}
+
 export function logout(): Promise<LogoutResponse | undefined> {
   return clientRequest<LogoutResponse>(API_ROUTES.auth.logout, {
     method: "POST",

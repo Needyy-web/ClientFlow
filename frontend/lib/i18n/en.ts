@@ -157,6 +157,8 @@ export const en: Dictionary = {
   "role.Employee": "Employee",
   "role.none": "No organization",
 
+  "auth.tryDemo": "Try the demo",
+  "auth.demoReadOnly": "The demo workspace is read-only.",
   "auth.loginTitle": "Sign in to ClientFlow",
   "auth.loginSubtitle": "Sign in to your organization workspace",
   "auth.loginButton": "Sign in",
