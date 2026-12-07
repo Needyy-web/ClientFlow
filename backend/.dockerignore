@@ -1,0 +1,11 @@
+.git
+.env*
+.venv*
+**/__pycache__
+.pytest_cache
+*.pem
+*.key
+*.pgpass
+*.dump
+ClientFlow-ONREZA-*.sql
+demo-credentials.txt

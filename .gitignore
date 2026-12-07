@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pgpass
+*.dump
+/ClientFlow-ONREZA-*.sql
+/demo-credentials.txt
+test-results/

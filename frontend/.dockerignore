@@ -1,0 +1,9 @@
+.git
+.env*
+.venv*
+.next
+node_modules
+test-results
+*.tsbuildinfo
+*.pem
+*.key

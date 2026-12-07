@@ -1,0 +1,66 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: clientflow
+      POSTGRES_USER: clientflow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+      - ./backend/migrations:/migrations:ro
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, clientflow, -d, clientflow]
+      interval: 2s
+      timeout: 3s
+      retries: 25
+
+  backend:
+    build: ./backend
+    environment:
+      ENVIRONMENT: development
+      DB_HOST: db
+      DB_NAME: clientflow
+      DB_USER: clientflow
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      FRONTEND_URL: http://127.0.0.1:${CLIENTFLOW_PORT:-3000}
+      FRONTEND_ORIGINS: http://127.0.0.1:${CLIENTFLOW_PORT:-3000}
+      DEMO_MODE: ${DEMO_MODE:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        DEMO_MODE: ${DEMO_MODE:-false}
+    environment:
+      DEMO_MODE: ${DEMO_MODE:-false}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      frontend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${CLIENTFLOW_PORT:-3000}:80"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+
+volumes:
+  postgres-data:
