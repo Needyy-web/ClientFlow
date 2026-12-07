@@ -4,6 +4,10 @@ import PageContainer from "@/app/components/layout/PageContainer";
 import PageHeader from "@/app/components/layout/PageHeader";
 import AvatarCard from "@/app/components/settings/AvatarCard";
 import ProfileNameForm from "@/app/components/settings/ProfileNameForm";
+import OrganizationControls from "@/app/components/settings/OrganizationControls";
+import PreferencesForm from "@/app/components/settings/PreferencesForm";
+import SecurityForms from "@/app/components/settings/SecurityForms";
+import { getUsers } from "@/lib/data/users";
 import ThemeToggle from "@/app/components/settings/ThemeToggle";
 import { buttonPrimaryClass } from "@/app/config/ui";
 import { ROUTES } from "@/lib/constants";
@@ -25,6 +29,7 @@ export default async function SettingsPage() {
   const t = (key: TranslationKey) => translate(dictionary, key);
 
   const { user, organization, counts } = settings;
+  const members = user.role === "Owner" && organization ? await getUsers() : [];
   const roleLabel = user.role ? t(`role.${user.role}`) : t("role.none");
 
   return (
@@ -54,17 +59,23 @@ export default async function SettingsPage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <section id="appearance" className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
               {t("settings.appearance")}
             </h2>
             <div className="mt-5 border-t border-slate-100 dark:border-slate-800 pt-5">
               <ThemeToggle />
+              <PreferencesForm key={JSON.stringify([currentUser.language, currentUser.date_format, currentUser.notify_email, currentUser.notify_in_app])} user={currentUser} />
             </div>
           </section>
 
+          <section id="security" className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="font-semibold text-slate-900 dark:text-slate-100">{t("settings.security")}</h2>
+            <SecurityForms pendingEmail={user.pending_email} />
+          </section>
+
           {organization ? (
-            <section className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+            <section id="organization" className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t("organization.settingsTitle")}
               </h2>
@@ -86,10 +97,12 @@ export default async function SettingsPage() {
                     {t("organization.createdAt")}
                   </dt>
                   <dd className="font-medium text-slate-900 dark:text-slate-100">
-                    {formatDate(organization.created_at)}
+                    {formatDate(organization.created_at, currentUser.date_format)}
                   </dd>
                 </div>
+                {organization.owner && <div className="flex justify-between gap-4"><dt>{t("settings.organizationOwner")}</dt><dd>{organization.owner.name}</dd></div>}
               </dl>
+              {user.role === "Owner" && <OrganizationControls key={organization.name} organization={organization} candidates={members.filter((member) => member.id !== user.id)} />}
             </section>
           ) : (
             <section className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
@@ -147,7 +160,7 @@ export default async function SettingsPage() {
                   {t("settings.registeredAt")}
                 </dt>
                 <dd className="mt-0.5 font-medium text-slate-900 dark:text-slate-100">
-                  {formatDate(user.created_at)}
+                  {formatDate(user.created_at, currentUser.date_format)}
                 </dd>
               </div>
             </dl>

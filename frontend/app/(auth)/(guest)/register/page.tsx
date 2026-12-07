@@ -18,7 +18,7 @@ import { formString } from "@/lib/forms";
 import { register, resendVerification } from "@/lib/mutations/auth";
 
 export default function RegisterPage() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
   const { execute, isPending, error } = useApiAction();
   const resend = useApiAction();
   const [sentEmail, setSentEmail] = useState<string | null>(null);
@@ -33,7 +33,7 @@ export default function RegisterPage() {
       password: formString(formData, "password"),
     };
 
-    await execute(() => register(payload), {
+    await execute(() => register({ ...payload, language }), {
       refresh: false,
       onSuccess: () => setSentEmail(payload.email),
     });
@@ -53,23 +53,23 @@ export default function RegisterPage() {
 
   if (sentEmail) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
-        <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl">
+      <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4 dark:bg-slate-950">
+        <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl dark:bg-slate-900">
           <div className="text-center">
-            <h1 className="text-2xl font-semibold text-slate-900">
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
               {t("auth.checkEmailTitle")}
             </h1>
-            <p className="mt-2 text-sm leading-6 text-slate-500">
+            <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
               {t("auth.checkEmailText")}
             </p>
-            <p className="mt-2 text-sm font-medium text-slate-700">
+            <p className="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">
               {sentEmail}
             </p>
           </div>
 
           <FormError message={resend.error} />
           {resendMessage ? (
-            <p className="mt-4 text-center text-sm text-emerald-700">
+            <p className="mt-4 text-center text-sm text-emerald-700 dark:text-emerald-400">
               {resendMessage}
             </p>
           ) : null}
@@ -84,7 +84,7 @@ export default function RegisterPage() {
           </button>
           <Link
             href={ROUTES.login}
-            className="mt-4 block text-center text-sm font-medium text-indigo-600 hover:text-indigo-700"
+            className="mt-4 block text-center text-sm font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             {t("auth.goLogin")}
           </Link>
@@ -94,16 +94,16 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4">
+    <div className="flex min-h-screen items-center justify-center bg-slate-100 p-4 dark:bg-slate-950">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl"
+        className="w-full max-w-md rounded-xl bg-white p-8 shadow-xl dark:bg-slate-900"
       >
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-semibold text-slate-900">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100">
             {t("auth.registerTitle")}
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             {t("auth.registerSubtitle")}
           </p>
         </div>
@@ -152,7 +152,7 @@ export default function RegisterPage() {
             autoComplete="new-password"
             className={inputClass}
           />
-          <p className="text-xs text-slate-500">{t("auth.passwordHint")}</p>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{t("auth.passwordHint")}</p>
         </div>
 
         <FormError message={error} />
@@ -165,11 +165,11 @@ export default function RegisterPage() {
           {isPending ? t("common.loading") : t("auth.registerButton")}
         </button>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-slate-500 dark:text-slate-400">
           {t("auth.haveAccount")}{" "}
           <Link
             href={ROUTES.login}
-            className="font-medium text-indigo-600 hover:text-indigo-700"
+            className="font-medium text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
           >
             {t("auth.goLogin")}
           </Link>

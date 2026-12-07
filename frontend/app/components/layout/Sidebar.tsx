@@ -86,8 +86,8 @@ export default function Sidebar({ user }: SidebarProps) {
   }
 
   return (
-    <aside className="sticky top-4 flex h-[calc(100vh-2rem)] w-64 shrink-0 flex-col overflow-y-auto rounded-xl bg-white dark:bg-slate-900 p-4 shadow-sm">
-      <nav className="flex flex-col gap-1">
+    <aside className="flex shrink-0 flex-col rounded-xl bg-white p-2 shadow-sm dark:bg-slate-900 md:sticky md:top-4 md:h-[calc(100dvh-2rem)] md:w-56 md:overflow-y-auto md:p-4 xl:w-64">
+      <nav className="flex flex-wrap gap-1 md:flex-col">
         {visibleLinks.map((link) => {
           const isActive =
             pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -95,7 +95,8 @@ export default function Sidebar({ user }: SidebarProps) {
             <Link
               href={link.href}
               key={link.href}
-              className={`flex h-10 w-full items-center gap-2 rounded-lg px-3 outline-none transition-colors duration-150 focus:ring-2 focus:ring-indigo-100 ${
+              aria-current={isActive ? "page" : undefined}
+              className={`flex h-9 items-center gap-2 rounded-lg px-2 text-sm md:h-10 md:w-full md:px-3 outline-none transition-colors duration-150 focus:ring-2 focus:ring-indigo-100 ${
                 isActive
                   ? "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300"
                   : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800"
@@ -109,7 +110,7 @@ export default function Sidebar({ user }: SidebarProps) {
       </nav>
       <FormError message={error} />
       <button
-        className="mt-auto flex h-10 w-full cursor-pointer items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 px-3 text-slate-700 dark:text-slate-300 transition-colors duration-150 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
+        className="mt-2 flex h-9 w-fit cursor-pointer md:mt-auto md:h-10 md:w-full items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-800 px-3 text-slate-700 dark:text-slate-300 transition-colors duration-150 hover:bg-slate-100 dark:hover:bg-slate-800 active:bg-slate-200 disabled:cursor-not-allowed disabled:opacity-60"
         type="button"
         onClick={handleLogout}
         disabled={isPending}

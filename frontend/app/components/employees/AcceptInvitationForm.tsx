@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import FormError from "@/app/components/ui/FormError";
 import {
   buttonPrimaryClass,
@@ -24,6 +25,7 @@ export default function AcceptInvitationForm({
   token,
   email,
 }: AcceptInvitationFormProps) {
+  const { t, language } = useI18n();
   const router = useRouter();
   const { execute, isPending, error } = useApiAction();
   const [formError, setFormError] = useState<string | null>(null);
@@ -39,13 +41,13 @@ export default function AcceptInvitationForm({
     setFormError(null);
 
     if (password !== confirmPassword) {
-      setFormError("Пароли не совпадают");
+      setFormError(t("auth.passwordMismatch"));
       return;
     }
 
-    await execute(() => acceptInvitation(token, { name, password }), {
+    await execute(() => acceptInvitation(token, { name, password, language }), {
       refresh: false,
-      onSuccess: () => router.replace(ROUTES.dashboard),
+      onSuccess: () => { router.replace(ROUTES.dashboard); router.refresh(); },
     });
   }
 
@@ -65,7 +67,7 @@ export default function AcceptInvitationForm({
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="name" className={formLabelClass}>
-          Имя и фамилия
+          {t("auth.name")}
         </label>
         <input
           id="name"
@@ -77,7 +79,7 @@ export default function AcceptInvitationForm({
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="password" className={formLabelClass}>
-          Пароль
+          {t("auth.password")}
         </label>
         <input
           id="password"
@@ -87,11 +89,11 @@ export default function AcceptInvitationForm({
           required
           className={inputClass}
         />
-        <p className="text-xs text-slate-500 dark:text-slate-400">Минимум 8 символов</p>
+        <p className="text-xs text-slate-500 dark:text-slate-400">{t("auth.passwordHint")}</p>
       </div>
       <div className="flex flex-col gap-1.5">
         <label htmlFor="confirm-password" className={formLabelClass}>
-          Повторите пароль
+          {t("auth.passwordRepeat")}
         </label>
         <input
           id="confirm-password"
@@ -108,7 +110,7 @@ export default function AcceptInvitationForm({
         disabled={isPending}
         className={`${buttonPrimaryClass} mt-2 w-full`}
       >
-        {isPending ? "Регистрация..." : "Зарегистрироваться"}
+        {t(isPending ? "common.loading" : "auth.registerButton")}
       </button>
     </form>
   );

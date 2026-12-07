@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Trash2 } from "lucide-react";
 
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import FormError from "@/app/components/ui/FormError";
 import {
   buttonDangerClass,
@@ -22,6 +23,7 @@ export default function DeleteUserButton({
   userName,
 }: DeleteUserButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { t } = useI18n();
   const { execute, isPending, error, clearError } = useApiAction();
 
   function openDialog() {
@@ -44,21 +46,20 @@ export default function DeleteUserButton({
         className={buttonDangerClass}
       >
         <Trash2 size={16} strokeWidth={1.8} />
-        Удалить
+        {t("common.delete")}
       </button>
       <dialog ref={dialogRef} className={dialogClass}>
         <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
           <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-            Удалить сотрудника
+            {t("employee.deleteTitle")}
           </h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Сотрудник «{userName}» потеряет доступ к организации.
+            {t("employee.deleteConfirm", { name: userName })}
           </p>
         </div>
         <div className="flex flex-col gap-4">
           <p className="text-sm leading-6 text-slate-700 dark:text-slate-300">
-            Активные сессии сотрудника будут завершены. Связанные заказы
-            сохранятся, но исполнитель будет снят. Это действие нельзя отменить.
+            {t("employee.deleteHelp")}
           </p>
           <FormError message={error} />
           <div className="flex items-center justify-end gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
@@ -67,7 +68,7 @@ export default function DeleteUserButton({
               onClick={() => dialogRef.current?.close()}
               className={buttonSecondaryClass}
             >
-              Отмена
+              {t("common.cancel")}
             </button>
             <button
               type="button"
@@ -76,7 +77,7 @@ export default function DeleteUserButton({
               className={buttonDangerClass}
             >
               <Trash2 size={16} strokeWidth={1.8} />
-              {isPending ? "Удаление..." : "Удалить"}
+              {t(isPending ? "common.loading" : "common.delete")}
             </button>
           </div>
         </div>

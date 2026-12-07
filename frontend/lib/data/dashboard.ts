@@ -21,10 +21,14 @@ export type DashboardSummary = {
   counts: {
     clients: number;
     active_orders: number;
+    in_progress_orders: number;
+    completed_orders: number;
+    overdue_orders: number;
     archived_orders: number;
     employees: number;
   };
   recent_orders: DashboardOrder[];
+  assigned_orders: DashboardOrder[];
 };
 
 export function getDashboardSummary(): Promise<DashboardSummary> {

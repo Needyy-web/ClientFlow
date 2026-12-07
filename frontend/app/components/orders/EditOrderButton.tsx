@@ -1,10 +1,10 @@
-﻿"use client";
+"use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import type { FormEvent } from "react";
 
 import FormError from "@/app/components/ui/FormError";
-import { orderLabels, statusConfig } from "@/app/config/order-status";
+import { statusConfig } from "@/app/config/order-status";
 import {
   buttonPrimaryClass,
   buttonSecondaryClass,
@@ -13,6 +13,7 @@ import {
   inputClass,
   textareaClass,
 } from "@/app/config/ui";
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import {
   formString,
@@ -36,6 +37,8 @@ export default function EditOrderButton({
   users,
 }: EditOrderButtonProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const dialogId = useId();
+  const { t } = useI18n();
   const { execute, isPending, error, clearError } = useApiAction();
   const fieldId = (name: string) => `edit-order-${order.id}-${name}`;
 
@@ -68,14 +71,13 @@ export default function EditOrderButton({
         className={buttonPrimaryClass}
         type="button"
       >
-        Редактировать
+        {t("common.edit")}
       </button>
-      <dialog ref={dialogRef} className={dialogClass}>
+      <dialog ref={dialogRef} className={dialogClass} aria-labelledby={`${dialogId}-title`}>
         <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-            Редактировать заказ
+          <h2 id={`${dialogId}-title`} className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+            {t("common.edit")}
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Измените данные заказа</p>
         </div>
         <form
           key={`${order.title}|${order.description}|${order.status}|${order.client_company_id}|${order.assignee_id}|${order.due_date}`}
@@ -84,7 +86,7 @@ export default function EditOrderButton({
         >
           <div className="flex flex-col gap-1.5">
             <label htmlFor={fieldId("title")} className={formLabelClass}>
-              Название
+              {t("order.title")}
             </label>
             <input
               id={fieldId("title")}
@@ -97,7 +99,7 @@ export default function EditOrderButton({
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={fieldId("description")} className={formLabelClass}>
-              Описание
+              {t("order.description")}
             </label>
             <textarea
               id={fieldId("description")}
@@ -111,7 +113,7 @@ export default function EditOrderButton({
               htmlFor={fieldId("client_company_id")}
               className={formLabelClass}
             >
-              Клиент
+              {t("order.company")}
             </label>
             <select
               id={fieldId("client_company_id")}
@@ -132,7 +134,7 @@ export default function EditOrderButton({
               htmlFor={fieldId("assignee_id")}
               className={formLabelClass}
             >
-              Исполнитель
+              {t("order.assignee")}
             </label>
             <select
               id={fieldId("assignee_id")}
@@ -140,7 +142,7 @@ export default function EditOrderButton({
               defaultValue={order.assignee_id ?? ""}
               className={inputClass}
             >
-              <option value="">{orderLabels.unassigned}</option>
+              <option value="">{t("order.unassigned")}</option>
               {users.map((user) => (
                 <option key={user.id} value={user.id}>
                   {user.name}
@@ -150,7 +152,7 @@ export default function EditOrderButton({
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={fieldId("status")} className={formLabelClass}>
-              Статус
+              {t("order.status")}
             </label>
             <select
               id={fieldId("status")}
@@ -158,16 +160,16 @@ export default function EditOrderButton({
               defaultValue={order.status}
               className={inputClass}
             >
-              {Object.entries(statusConfig).map(([key, value]) => (
+              {Object.keys(statusConfig).map((key) => (
                 <option key={key} value={key}>
-                  {value.label}
+                  {t(`order.status.${key as OrderStatus}`)}
                 </option>
               ))}
             </select>
           </div>
           <div className="flex flex-col gap-1.5">
             <label htmlFor={fieldId("due_date")} className={formLabelClass}>
-              Срок выполнения
+              {t("order.dueDate")}
             </label>
             <input
               type="date"
@@ -184,14 +186,14 @@ export default function EditOrderButton({
               onClick={() => dialogRef.current?.close()}
               className={buttonSecondaryClass}
             >
-              Отмена
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
               className={buttonPrimaryClass}
               disabled={isPending}
             >
-              {isPending ? "Сохранение..." : "Сохранить"}
+              {t(isPending ? "common.saving" : "common.save")}
             </button>
           </div>
         </form>

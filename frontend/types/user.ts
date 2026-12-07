@@ -7,6 +7,7 @@ export type User = {
   email: string;
   email_verified_at: string | null;
   organization_id: number | null;
+  organization_joined_at?: string | null;
   organization_name: string | null;
   created_at: string;
   deletion_requested_at?: string | null;

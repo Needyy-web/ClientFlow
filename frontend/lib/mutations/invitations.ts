@@ -49,3 +49,7 @@ export function acceptInvitation(
     },
   );
 }
+
+export function joinInvitation(token: string) {
+  return clientRequest<InvitationAccepted>(API_ROUTES.invitationJoin(token), { method: "POST" });
+}

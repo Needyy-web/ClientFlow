@@ -84,19 +84,19 @@ export default async function LandingPage() {
 
   const workflow = [
     {
-      label: statusConfig.New.label,
+      label: t("order.status.New"),
       className: statusConfig.New.className,
     },
     {
-      label: statusConfig["In Progress"].label,
+      label: t("order.status.In Progress"),
       className: statusConfig["In Progress"].className,
     },
     {
-      label: statusConfig.Completed.label,
+      label: t("order.status.Completed"),
       className: statusConfig.Completed.className,
     },
     {
-      label: statusConfig.Cancelled.label,
+      label: t("order.status.Cancelled"),
       className: statusConfig.Cancelled.className,
     },
   ];
@@ -104,7 +104,7 @@ export default async function LandingPage() {
   return (
     <I18nProvider language={language} dictionary={dictionary}>
       <PublicThemeProvider initialTheme={publicTheme}>
-        <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <div lang={language} className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <header className="border-b border-slate-200 dark:border-slate-800">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6">
             <Link
@@ -118,7 +118,7 @@ export default async function LandingPage() {
             </Link>
 
             <nav
-              aria-label="Основная навигация"
+              aria-label={t("landing.navigation")}
               className="hidden items-center gap-7 text-sm text-slate-600 md:flex dark:text-slate-400"
             >
               <a
@@ -142,7 +142,7 @@ export default async function LandingPage() {
             </nav>
 
             <div className="flex items-center gap-1 sm:gap-2">
-              <div className="hidden sm:block">
+              <div>
                 <PublicLanguageSwitcher />
               </div>
               <PublicThemeToggle
@@ -191,7 +191,7 @@ export default async function LandingPage() {
               </p>
             </div>
 
-            <LandingPreview />
+            <LandingPreview labels={dictionary} />
           </section>
 
           <section className="border-y border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-900/50">
@@ -350,7 +350,7 @@ export default async function LandingPage() {
               </div>
 
               <nav
-                aria-label="Ссылки в подвале"
+                aria-label={t("landing.footerLinks")}
                 className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-slate-600 dark:text-slate-400"
               >
                 <a

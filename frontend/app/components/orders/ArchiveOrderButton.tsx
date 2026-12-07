@@ -6,6 +6,7 @@ import {
   buttonSecondaryClass,
   tableErrorClass,
 } from "@/app/config/ui";
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import { setOrderArchived } from "@/lib/mutations/orders";
 
@@ -18,9 +19,10 @@ export default function ArchiveOrderButton({
   orderId,
   isArchived,
 }: ArchiveOrderButtonProps) {
+  const { t } = useI18n();
   const { execute, isPending, error } = useApiAction();
   const Icon = isArchived ? ArchiveRestore : Archive;
-  const label = isArchived ? "Восстановить" : "В архив";
+  const label = t(isArchived ? "order.restore" : "order.archive");
 
   async function handleClick() {
     await execute(() => setOrderArchived(orderId, !isArchived));
@@ -35,7 +37,7 @@ export default function ArchiveOrderButton({
         className={buttonSecondaryClass}
       >
         <Icon size={16} strokeWidth={1.8} />
-        {isPending ? "Обработка..." : label}
+        {isPending ? t("common.loading") : label}
       </button>
       {error ? <span className={tableErrorClass}>{error}</span> : null}
     </div>

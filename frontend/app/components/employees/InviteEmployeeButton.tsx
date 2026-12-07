@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { Check, Copy } from "lucide-react";
 
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import FormError from "@/app/components/ui/FormError";
 import {
   buttonPrimaryClass,
@@ -16,11 +17,13 @@ import { useApiAction } from "@/app/hooks/use-api-action";
 import { invitationRegisterPath } from "@/lib/constants";
 import { formatDate } from "@/lib/format";
 import { formString } from "@/lib/forms";
+import type { DateFormat } from "@/lib/mutations/preferences";
 import { createInvitation } from "@/lib/mutations/invitations";
 import type { InvitationCreated } from "@/types/invitation";
 
-export default function InviteEmployeeButton() {
+export default function InviteEmployeeButton({ dateFormat }: { dateFormat?: DateFormat }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const { t } = useI18n();
   const { execute, isPending, error, clearError } = useApiAction();
   const [created, setCreated] = useState<InvitationCreated | null>(null);
   const [link, setLink] = useState("");
@@ -67,35 +70,32 @@ export default function InviteEmployeeButton() {
       await navigator.clipboard.writeText(link);
       setCopied(true);
     } catch {
-      setCopyError("Не удалось скопировать ссылку. Скопируйте её вручную.");
+      setCopyError(t("employee.inviteCopyError"));
     }
   }
 
   return (
     <>
       <button type="button" onClick={openDialog} className={buttonPrimaryClass}>
-        + Пригласить сотрудника
+        {t("employee.invite")}
       </button>
       <dialog ref={dialogRef} className={dialogClass} onClose={reset}>
         <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
           <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-            Пригласить сотрудника
+            {t("employee.invite")}
           </h2>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {created
-              ? "Скопируйте ссылку и отправьте её сотруднику"
-              : "Укажите email сотрудника, чтобы создать приглашение"}
+            {t(created ? "employee.inviteCopyHint" : "employee.inviteEmailHint")}
           </p>
         </div>
         {created ? (
           <div className="flex flex-col gap-4">
             <div className="rounded-lg border border-emerald-200 bg-emerald-50 dark:bg-emerald-500/10 p-3 text-sm text-emerald-800 dark:text-emerald-300">
-              Приглашение для {created.email} создано. Действует до{" "}
-              {formatDate(created.expires_at)}.
+              {t("employee.inviteCreated", { email: created.email, date: formatDate(created.expires_at, dateFormat) })}
             </div>
             <div className="flex flex-col gap-1.5">
               <label htmlFor="invitation-link" className={formLabelClass}>
-                Пригласительная ссылка
+                {t("employee.inviteLink")}
               </label>
               <input
                 id="invitation-link"
@@ -107,13 +107,12 @@ export default function InviteEmployeeButton() {
               />
             </div>
             <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
-              Ссылка показывается один раз. После закрытия окна скопировать её
-              снова будет нельзя.
+              {t("employee.inviteOnce")}
             </p>
             {copied ? (
               <p className="flex items-center gap-1.5 text-sm text-emerald-700 dark:text-emerald-400">
                 <Check size={16} strokeWidth={1.8} />
-                Ссылка скопирована
+                {t("employee.inviteCopied")}
               </p>
             ) : null}
             <FormError message={copyError} />
@@ -123,7 +122,7 @@ export default function InviteEmployeeButton() {
                 onClick={() => dialogRef.current?.close()}
                 className={buttonSecondaryClass}
               >
-                Закрыть
+                {t("common.close")}
               </button>
               <button
                 type="button"
@@ -131,7 +130,7 @@ export default function InviteEmployeeButton() {
                 className={buttonPrimaryClass}
               >
                 <Copy size={16} strokeWidth={1.8} />
-                Копировать
+                {t("employee.inviteCopy")}
               </button>
             </div>
           </div>
@@ -139,7 +138,7 @@ export default function InviteEmployeeButton() {
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="invite-email" className={formLabelClass}>
-                Email сотрудника
+                {t("employee.inviteEmail")}
               </label>
               <input
                 id="invite-email"
@@ -149,8 +148,7 @@ export default function InviteEmployeeButton() {
                 className={inputClass}
               />
               <p className="text-xs leading-5 text-slate-500 dark:text-slate-400">
-                Сотрудник зарегистрируется по ссылке и получит роль
-                «Сотрудник».
+                {t("employee.inviteRules")}
               </p>
             </div>
             <FormError message={error} />
@@ -160,14 +158,14 @@ export default function InviteEmployeeButton() {
                 onClick={() => dialogRef.current?.close()}
                 className={buttonSecondaryClass}
               >
-                Отмена
+                {t("common.cancel")}
               </button>
               <button
                 type="submit"
                 disabled={isPending}
                 className={buttonPrimaryClass}
               >
-                {isPending ? "Создание..." : "Создать ссылку"}
+                {t(isPending ? "common.loading" : "employee.inviteCreate")}
               </button>
             </div>
           </form>

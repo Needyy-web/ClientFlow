@@ -3,8 +3,8 @@
 import { useState } from "react";
 import type { ChangeEvent } from "react";
 
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import FormError from "@/app/components/ui/FormError";
-import { userRoleConfig } from "@/app/config/user-role";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import {
   updateUserRole,
@@ -22,6 +22,7 @@ export default function UserRoleSelect({
   userId,
   initialRole,
 }: UserRoleSelectProps) {
+  const { t } = useI18n();
   const { execute, isPending, error } = useApiAction();
   const [role, setRole] = useState<AssignableRole>(initialRole);
 
@@ -48,12 +49,12 @@ export default function UserRoleSelect({
         value={role}
         onChange={handleChange}
         disabled={isPending}
-        aria-label="Роль сотрудника"
+        aria-label={t("settings.role")}
         className="h-9 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 text-sm text-slate-900 dark:text-slate-100 outline-none transition-colors focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {roleOptions.map((option) => (
           <option key={option} value={option}>
-            {userRoleConfig[option].label}
+            {t(`role.${option}`)}
           </option>
         ))}
       </select>

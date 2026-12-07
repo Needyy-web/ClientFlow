@@ -1,3 +1,7 @@
+"use client";
+
+import { useI18n } from "@/app/components/i18n/I18nProvider";
+import type { DateFormat } from "@/lib/mutations/preferences";
 import RevokeInvitationButton from "@/app/components/employees/RevokeInvitationButton";
 import {
   tableCellClass,
@@ -9,28 +13,20 @@ import type { Invitation } from "@/types/invitation";
 
 type InvitationsPanelProps = {
   invitations: Invitation[];
+  dateFormat?: DateFormat;
 };
 
-const tableHeaders = [
-  "Email",
-  "Создано",
-  "Действует до",
-  "Статус",
-  "Действия",
-];
-
-export default function InvitationsPanel({
-  invitations,
-}: InvitationsPanelProps) {
+export default function InvitationsPanel({ invitations, dateFormat }: InvitationsPanelProps) {
+  const { t } = useI18n();
+  const tableHeaders = [t("common.email"), t("order.createdAt"), t("employee.inviteExpires"), t("order.status"), t("common.actions")];
   return (
     <section className="mt-8">
       <div className="mb-3">
         <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-          Активные приглашения
+          {t("employee.inviteList")}
         </h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-          Ссылка действует 7 дней и срабатывает один раз. Приглашённый получает
-          роль «Сотрудник».
+          {t("employee.inviteRules")}
         </p>
       </div>
       {invitations.length > 0 ? (
@@ -54,10 +50,10 @@ export default function InvitationsPanel({
                   >
                     <td className={tableCellClass}>{invitation.email}</td>
                     <td className={tableCellClass}>
-                      {formatDate(invitation.created_at)}
+                      {formatDate(invitation.created_at, dateFormat)}
                     </td>
                     <td className={tableCellClass}>
-                      {formatDate(invitation.expires_at)}
+                      {formatDate(invitation.expires_at, dateFormat)}
                     </td>
                     <td className={tableCellClass}>
                       <span
@@ -67,7 +63,7 @@ export default function InvitationsPanel({
                             : "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
                         }`}
                       >
-                        {invitation.is_expired ? "Истекло" : "Активно"}
+                        {t(invitation.is_expired ? "employee.inviteExpired" : "employee.inviteActive")}
                       </span>
                     </td>
                     <td className={tableCellClass}>
@@ -82,7 +78,7 @@ export default function InvitationsPanel({
       ) : (
         <div className="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center shadow-sm">
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Активных приглашений нет
+            {t("employee.inviteEmpty")}
           </p>
         </div>
       )}

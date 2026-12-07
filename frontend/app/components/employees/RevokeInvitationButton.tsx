@@ -1,6 +1,7 @@
 "use client";
 
 import { buttonSecondaryClass, tableErrorClass } from "@/app/config/ui";
+import { useI18n } from "@/app/components/i18n/I18nProvider";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import { revokeInvitation } from "@/lib/mutations/invitations";
 
@@ -11,6 +12,7 @@ type RevokeInvitationButtonProps = {
 export default function RevokeInvitationButton({
   invitationId,
 }: RevokeInvitationButtonProps) {
+  const { t } = useI18n();
   const { execute, isPending, error } = useApiAction();
 
   async function handleClick() {
@@ -25,7 +27,7 @@ export default function RevokeInvitationButton({
         disabled={isPending}
         className={buttonSecondaryClass}
       >
-        {isPending ? "Отзыв..." : "Отозвать"}
+        {t(isPending ? "common.loading" : "employee.inviteRevoke")}
       </button>
       {error ? <span className={tableErrorClass}>{error}</span> : null}
     </div>

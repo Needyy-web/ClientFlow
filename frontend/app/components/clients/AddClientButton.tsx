@@ -1,8 +1,10 @@
-﻿"use client";
+"use client";
 
-import { useRef } from "react";
+import { useId, useRef } from "react";
 import type { FormEvent } from "react";
 
+import { useI18n } from "@/app/components/i18n/I18nProvider";
+import type { ClientCompany } from "@/types/client";
 import FormError from "@/app/components/ui/FormError";
 import {
   buttonPrimaryClass,
@@ -14,16 +16,20 @@ import {
 } from "@/app/config/ui";
 import { useApiAction } from "@/app/hooks/use-api-action";
 import { formString, optionalFormString } from "@/lib/forms";
-import { createClientCompany } from "@/lib/mutations/clients";
+import { createClientCompany, updateClientCompany } from "@/lib/mutations/clients";
 
-export default function AddClientButton() {
+export default function AddClientButton({ company }: { company?: ClientCompany }) {
+  const { t } = useI18n();
+  const id = useId();
+  const title = t(company ? "common.edit" : "client.add");
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { execute, isPending, error, clearError } = useApiAction();
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     const payload = {
       name: formString(formData, "company-name"),
       contact_name: optionalFormString(formData, "contact-name"),
@@ -32,8 +38,11 @@ export default function AddClientButton() {
       notes: optionalFormString(formData, "notes"),
     };
 
-    await execute(() => createClientCompany(payload), {
-      onSuccess: () => dialogRef.current?.close(),
+    await execute(() => company ? updateClientCompany(company.id, payload) : createClientCompany(payload), {
+      onSuccess: () => {
+        dialogRef.current?.close();
+        if (!company) form.reset();
+      },
     });
   }
 
@@ -48,63 +57,60 @@ export default function AddClientButton() {
         className={buttonPrimaryClass}
         type="button"
       >
-        + Добавить клиента
+        {title}
       </button>
-      <dialog ref={dialogRef} className={dialogClass}>
+      <dialog ref={dialogRef} className={dialogClass} aria-labelledby={`${id}-title`}>
         <div className="mb-5 border-b border-slate-200 dark:border-slate-800 pb-4">
-          <h2 className="text-xl font-semibold text-slate-900 dark:text-slate-100">
-            Добавить клиента
+          <h2 id={`${id}-title`} className="text-xl font-semibold text-slate-900 dark:text-slate-100">
+            {title}
           </h2>
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            Введите данные клиентской компании
-          </p>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="company-name" className={formLabelClass}>
-              Название компании
+            <label htmlFor={`${id}-company-name`} className={formLabelClass}>
+              {t("client.company")}
             </label>
             <input
-              id="company-name"
+              id={`${id}-company-name`}
               type="text"
-              name="company-name"
+              name="company-name" defaultValue={company?.name ?? ""} maxLength={255}
               className={inputClass}
               required
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="contact-name" className={formLabelClass}>
-              Контактное лицо
+            <label htmlFor={`${id}-contact-name`} className={formLabelClass}>
+              {t("client.contact")}
             </label>
             <input
-              id="contact-name"
+              id={`${id}-contact-name`}
               type="text"
-              name="contact-name"
+              name="contact-name" defaultValue={company?.contact_name ?? ""} maxLength={255}
               className={inputClass}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="email" className={formLabelClass}>
-              Электронная почта
+            <label htmlFor={`${id}-email`} className={formLabelClass}>
+              {t("common.email")}
             </label>
             <input
-              id="email"
+              id={`${id}-email`}
               type="email"
-              name="email"
+              name="email" defaultValue={company?.email ?? ""} maxLength={255}
               className={inputClass}
             />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="tel" className={formLabelClass}>
-              Телефон
+            <label htmlFor={`${id}-tel`} className={formLabelClass}>
+              {t("client.phone")}
             </label>
-            <input id="tel" type="tel" name="tel" className={inputClass} />
+            <input id={`${id}-tel`} type="tel" name="tel" defaultValue={company?.phone ?? ""} maxLength={255} className={inputClass} />
           </div>
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="notes" className={formLabelClass}>
-              Примечания
+            <label htmlFor={`${id}-notes`} className={formLabelClass}>
+              {t("client.notes")}
             </label>
-            <textarea id="notes" name="notes" className={textareaClass} />
+            <textarea id={`${id}-notes`} name="notes" defaultValue={company?.notes ?? ""} maxLength={10000} className={textareaClass} />
           </div>
           <FormError message={error} />
           <div className="flex justify-end items-center gap-3 border-t border-slate-200 dark:border-slate-800 pt-4">
@@ -113,14 +119,14 @@ export default function AddClientButton() {
               onClick={() => dialogRef.current?.close()}
               className={buttonSecondaryClass}
             >
-              Отмена
+              {t("common.cancel")}
             </button>
             <button
               type="submit"
               className={buttonPrimaryClass}
               disabled={isPending}
             >
-              {isPending ? "Сохранение..." : "Создать клиента"}
+              {t(isPending ? "common.saving" : "common.save")}
             </button>
           </div>
         </form>
