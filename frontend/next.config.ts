@@ -47,8 +47,11 @@ const privateRoutes = [
   "/organizations",
 ];
 
+
+
 const nextConfig: NextConfig = {
   /* config options here */
+  devIndicators: false,
   poweredByHeader: false,
   experimental: {
     agentFeedback: true,
