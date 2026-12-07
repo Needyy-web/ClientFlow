@@ -69,3 +69,74 @@ export function confirmRegistration(
     },
   );
 }
+
+export function requestPasswordReset(
+  email: string,
+): Promise<MessageResponse | undefined> {
+  return clientRequest<MessageResponse>(API_ROUTES.auth.passwordResetRequest, {
+    method: "POST",
+    body: { email },
+  });
+}
+
+export function confirmPasswordReset(
+  token: string,
+  newPassword: string,
+): Promise<MessageResponse | undefined> {
+  return clientRequest<MessageResponse>(API_ROUTES.auth.passwordResetConfirm, {
+    method: "POST",
+    body: { token, new_password: newPassword },
+  });
+}
+
+export function changePassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<MessageResponse | undefined> {
+  return clientRequest<MessageResponse>(API_ROUTES.auth.passwordChange, {
+    method: "POST",
+    body: {
+      current_password: currentPassword,
+      new_password: newPassword,
+    },
+  });
+}
+
+export function checkEmailAvailability(
+  email: string,
+): Promise<{ email: string; available: boolean } | undefined> {
+  return clientRequest<{ email: string; available: boolean }>(
+    API_ROUTES.auth.emailChangeAvailability(email),
+  );
+}
+
+export function requestEmailChange(
+  currentPassword: string,
+  newEmail: string,
+): Promise<{ message: string; new_email: string } | undefined> {
+  return clientRequest<{ message: string; new_email: string }>(
+    API_ROUTES.auth.emailChangeRequest,
+    {
+      method: "POST",
+      body: {
+        current_password: currentPassword,
+        new_email: newEmail,
+      },
+    },
+  );
+}
+
+export function confirmEmailChange(
+  token: string,
+): Promise<MessageResponse | undefined> {
+  return clientRequest<MessageResponse>(API_ROUTES.auth.emailChangeConfirm, {
+    method: "POST",
+    body: { token },
+  });
+}
+
+export function logoutAll(): Promise<MessageResponse | undefined> {
+  return clientRequest<MessageResponse>(API_ROUTES.auth.logoutAll, {
+    method: "POST",
+  });
+}

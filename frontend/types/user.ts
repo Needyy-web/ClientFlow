@@ -14,5 +14,7 @@ export type User = {
   avatar_updated_at?: string | null;
   theme?: "light" | "dark";
   language?: "ru" | "en";
-  date_format?: string;
+  date_format?: "DD.MM.YYYY" | "MM/DD/YYYY" | "YYYY-MM-DD";
+  notify_email?: boolean;
+  notify_in_app?: boolean;
 };

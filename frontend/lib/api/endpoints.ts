@@ -8,8 +8,18 @@ export const API_ROUTES = {
     registerConfirm: "/auth/register/confirm",
     passwordResetRequest: "/auth/password-reset/request",
     passwordResetConfirm: "/auth/password-reset/confirm",
+    passwordChange: "/auth/password/change",
+    emailChangeRequest: "/auth/email-change/request",
     emailChangeConfirm: "/auth/email-change/confirm",
+    emailChangeAvailability: (email: string) =>
+      `/auth/email-change/availability?email=${encodeURIComponent(email)}`,
+    logoutAll: "/auth/logout-all",
   },
+  notifications: "/notifications",
+  notificationsUnread: "/notifications/unread-count",
+  notificationRead: (notificationId: number) =>
+    `/notifications/${notificationId}/read`,
+  notificationsReadAll: "/notifications/read-all",
   dashboard: "/dashboard",
   userMe: "/users/me",
   userAvatar: "/users/me/avatar",

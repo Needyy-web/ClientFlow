@@ -17,6 +17,7 @@ export const ROUTES = {
   organizationNew: "/organizations/new",
   forgotPassword: "/forgot-password",
   verifyEmail: "/verify-email",
+  confirmEmail: "/confirm-email",
 } as const;
 
 export function invitationRegisterPath(token: string): string {
@@ -30,5 +31,11 @@ export function verifyEmailPath(token: string): string {
 export function resetPasswordPath(token: string): string {
   return `/reset-password/${encodeURIComponent(token)}`;
 }
+
+export function confirmEmailPath(token: string): string {
+  return `/confirm-email/${encodeURIComponent(token)}`;
+}
+
+export const LANGUAGE_COOKIE = "language";
 
 export const DATE_LOCALE = "ru-RU";

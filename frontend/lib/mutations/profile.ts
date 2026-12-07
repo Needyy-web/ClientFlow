@@ -34,3 +34,10 @@ export function deleteAvatar() {
     method: "DELETE",
   });
 }
+
+export function deleteAccount(password: string) {
+  return clientRequest<{ message: string }>(API_ROUTES.userMe, {
+    method: "DELETE",
+    body: { password },
+  });
+}

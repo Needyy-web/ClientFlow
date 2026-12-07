@@ -9,6 +9,8 @@ export type Preferences = {
   theme: Theme;
   language: Language;
   date_format: DateFormat;
+  notify_email: boolean;
+  notify_in_app: boolean;
 };
 
 export function updatePreferences(

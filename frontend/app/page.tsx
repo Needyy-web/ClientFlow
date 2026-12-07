@@ -10,6 +10,8 @@ import {
   UserPlus,
 } from "lucide-react";
 
+import I18nProvider from "@/app/components/i18n/I18nProvider";
+import PublicLanguageSwitcher from "@/app/components/i18n/PublicLanguageSwitcher";
 import LandingPreview from "@/app/components/landing/LandingPreview";
 import PublicThemeProvider from "@/app/components/theme/PublicThemeProvider";
 import PublicThemeToggle from "@/app/components/theme/PublicThemeToggle";
@@ -18,6 +20,7 @@ import { statusConfig } from "@/app/config/order-status";
 import { ROUTES } from "@/lib/constants";
 import { getCurrentUserOptional } from "@/lib/data/auth";
 import { getDictionary, translate } from "@/lib/i18n";
+import { getPublicLanguage } from "@/lib/language/server";
 import { getPublicTheme } from "@/lib/theme/server";
 
 export const instant = false;
@@ -28,8 +31,11 @@ export default async function LandingPage() {
     redirect(ROUTES.dashboard);
   }
 
-  const publicTheme = await getPublicTheme();
-  const dictionary = getDictionary("ru");
+  const [publicTheme, language] = await Promise.all([
+    getPublicTheme(),
+    getPublicLanguage(),
+  ]);
+  const dictionary = getDictionary(language);
   const t = (key: Parameters<typeof translate>[1]) => translate(dictionary, key);
 
   const features = [
@@ -96,8 +102,9 @@ export default async function LandingPage() {
   ];
 
   return (
-    <PublicThemeProvider initialTheme={publicTheme}>
-      <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <I18nProvider language={language} dictionary={dictionary}>
+      <PublicThemeProvider initialTheme={publicTheme}>
+        <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
         <header className="border-b border-slate-200 dark:border-slate-800">
           <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-6">
             <Link
@@ -135,6 +142,9 @@ export default async function LandingPage() {
             </nav>
 
             <div className="flex items-center gap-1 sm:gap-2">
+              <div className="hidden sm:block">
+                <PublicLanguageSwitcher />
+              </div>
               <PublicThemeToggle
                 switchToLightLabel={t("theme.switchToLight")}
                 switchToDarkLabel={t("theme.switchToDark")}
@@ -324,8 +334,8 @@ export default async function LandingPage() {
           </section>
         </main>
 
-        <footer className="border-t border-slate-200 dark:border-slate-800">
-          <div className="mx-auto w-full max-w-6xl px-6 py-10">
+          <footer className="border-t border-slate-200 dark:border-slate-800">
+            <div className="mx-auto w-full max-w-6xl px-6 py-10">
             <div className="flex flex-col gap-8 sm:flex-row sm:items-start sm:justify-between">
               <div className="max-w-sm">
                 <div className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
@@ -379,9 +389,10 @@ export default async function LandingPage() {
             <div className="mt-8 border-t border-slate-100 pt-6 text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
               © ClientFlow
             </div>
-          </div>
-        </footer>
-      </div>
-    </PublicThemeProvider>
+            </div>
+          </footer>
+        </div>
+      </PublicThemeProvider>
+    </I18nProvider>
   );
 }
