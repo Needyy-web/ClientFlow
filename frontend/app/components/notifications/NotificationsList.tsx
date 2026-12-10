@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { useI18n } from "@/app/components/i18n/I18nProvider";
 import FormError from "@/app/components/ui/FormError";
@@ -14,6 +15,7 @@ import type { Notification } from "@/types/notification";
 
 export default function NotificationsList({ items, unread, format, readOnly = false }: { items: Notification[]; unread: number; format?: DateFormat; readOnly?: boolean }) {
   const { t } = useI18n();
+  const router = useRouter();
   const { execute, isPending, error } = useApiAction();
 
   return <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
@@ -31,7 +33,13 @@ export default function NotificationsList({ items, unread, format, readOnly = fa
             <time dateTime={item.created_at} className="mt-1 block text-xs text-slate-500 dark:text-slate-400">{formatDate(item.created_at, format)}</time>
           </div>
           <div className="flex flex-wrap gap-2">
-            {item.order_id && <Link className={buttonSecondaryClass} href={`${ROUTES.orders}/${item.order_id}`}>{t("notifications.openOrder")}</Link>}
+            {item.order_id && (readOnly || item.read_at ? (
+              <Link className={buttonSecondaryClass} href={`${ROUTES.orders}/${item.order_id}`}>{t("notifications.openOrder")}</Link>
+            ) : (
+              <button type="button" className={buttonSecondaryClass} disabled={isPending} onClick={() => void execute(() => markNotificationRead(item.id), {
+                onSuccess: () => router.push(`${ROUTES.orders}/${item.order_id}`),
+              })}>{t("notifications.openOrder")}</button>
+            ))}
             {!readOnly && !item.read_at && <button type="button" className={buttonSecondaryClass} disabled={isPending} onClick={() => void execute(() => markNotificationRead(item.id))}>{t("notifications.markRead")}</button>}
           </div>
         </li>)}
