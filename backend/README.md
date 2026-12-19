@@ -1,6 +1,6 @@
 # ClientFlow API
 
-FastAPI API for a B2B CRM running on PostgreSQL and SQLAlchemy Core. The [frontend](https://github.com/Needyy-web/ClientFlow-frontend) is deployed separately.
+FastAPI API for a B2B CRM running on PostgreSQL and SQLAlchemy Core. The [frontend](../frontend/) is deployed separately.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ python -m uvicorn main:app --host 127.0.0.1 --port 8000
 curl -f http://127.0.0.1:8000/health/ready
 ```
 
-See [demo instructions](SEEDING.md) for a separate demo database and [frontend E2E setup](https://github.com/Needyy-web/ClientFlow-frontend) for a browser test that receives synthetic email via local SMTP.
+See [demo instructions](SEEDING.md) for a separate demo database and [frontend E2E setup](../frontend/) for a browser test that receives synthetic email via local SMTP.
 
 ## Production
 
@@ -84,7 +84,7 @@ Run the whole file in ONREZA SQL Console. The generated file includes migration 
 python -m seed_demo
 ```
 
-Both methods seed once and preserve existing data. For the frontend, set `DEMO_MODE=true` at build time and runtime. See the [frontend repository](https://github.com/Needyy-web/ClientFlow-frontend).
+Both methods seed once and preserve existing data. For the frontend, set `DEMO_MODE=true` at build time and runtime. See the [frontend documentation](../frontend/README.md).
 
 ### Normal SMTP setup
 
