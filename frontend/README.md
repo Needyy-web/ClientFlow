@@ -1,6 +1,6 @@
 # ClientFlow frontend
 
-Next.js 16 and React 19 frontend for the [ClientFlow API](https://github.com/Needyy-web/ClientFlow-server). It uses existing server-side data loaders and cookie sessions, with client components for forms and mutations. It supports English and Russian, separate public and account themes and three date formats.
+Next.js 16 and React 19 frontend for the [ClientFlow API](../backend/). It uses existing server-side data loaders and cookie sessions, with client components for forms and mutations. It supports English and Russian, separate public and account themes and three date formats.
 
 ## Local development
 
@@ -50,7 +50,7 @@ For local Docker Compose, `API_BASE_URL` can use the backend's Compose service n
 
 Set `DEMO_MODE=true` in the frontend build and runtime environment and on the backend. Keep `NEXT_PUBLIC_API_BASE_URL=/api`. After seeding the database, use the **Try the demo** button on the homepage or sign-in page. The frontend only needs the mode flag. Configure `DEMO_PASSWORD` on the backend.
 
-With a running, seeded demo deployment, run `E2E_FRONTEND_URL=http://127.0.0.1:3000 python e2e/demo.py` to verify quick sign-in, protected settings and read-only CRM data. [Backend deployment and seed instructions](https://github.com/Needyy-web/ClientFlow-server#public-demo-on-onreza)
+With a running, seeded demo deployment, run `E2E_FRONTEND_URL=http://127.0.0.1:3000 python e2e/demo.py` to verify quick sign-in, protected settings and read-only CRM data. [Backend deployment and seed instructions](../backend/README.md#public-demo-on-onreza)
 
 ## Known limits
 
