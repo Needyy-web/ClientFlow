@@ -65,4 +65,4 @@ For a separate local demo, create a fresh Compose project, set `DEMO_MODE=true` 
 
 For ONREZA, deploy `frontend/` with the Next.js preset and `backend/` with the FastAPI preset. The frontend needs `API_BASE_URL` and `NEXT_PUBLIC_API_BASE_URL=/api` at build and runtime. Set `DEMO_MODE=true` for both services and store `DEMO_PASSWORD` in the backend's secret settings. The API uses the managed connection with verified TLS. See [frontend deployment](frontend/README.md#production-and-onreza) and [backend deployment](backend/README.md#production) for the full environment reference.
 
-The [original frontend](https://github.com/Needyy-web/ClientFlow-frontend) and [original backend](https://github.com/Needyy-web/ClientFlow-server) remain available. The monorepo retains their commit histories under the new directories. Import rewrote commit IDs to place files under those paths and remove private author metadata and local IDE settings.
+The monorepo retains the original frontend and backend commit histories under their respective directories. Import rewrote commit IDs to place files under those paths and remove private author metadata and local IDE settings.
